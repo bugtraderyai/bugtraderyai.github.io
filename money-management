@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi Lot + Money Management Calculator | bugtraderyai</title>
+<meta name="description" content="เครื่องมือประมวลผล Multi Lot และ Money Management คำนวณความเสี่ยงและ Drawdown สำหรับพอร์ตการลงทุน โดย bugtraderyai">
+<meta name="author" content="bugtraderyai">
+
+<!-- Favicon & Icons -->
+<link rel="apple-touch-icon" sizes="180x180" href="/media/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/media/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/media/favicon-16x16.png">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Prompt:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Mermaid.js สำหรับแสดงกราฟ -->
+<script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'dark', fontFamily: 'Prompt, sans-serif' });
+</script>
+
+<style>
+  /* ===== IVORY GLASS 3.0 (Hi-End World Class) ===== */
+  :root {
+    --paper: #FAF7F2; --card: #FFFFFF; --ink: #1A1A1A; --ink-2: #404040; --muted: #525252;
+    --line: rgba(200, 190, 180, 0.4); --line-soft: rgba(200, 190, 180, 0.15);
+    --accent: #d94a0d; --accent-soft: rgba(217, 74, 13, 0.08); 
+    --warn: #d97706; --down: #e11d48; --up: #059669;
+    --cyan: #0891b2; --blue: #1d4ed8; --purple: #7c3aed;
+    
+    --shadow-ambient: 0 40px 80px -20px rgba(41, 41, 41, 0.08);
+    --shadow-card: 0 10px 30px -10px rgba(41, 41, 41, 0.05);
+    --ease-linear: cubic-bezier(0.16, 1, 0.3, 1);
+    --mono: "Courier New", Courier, monospace;
+    --sans: 'Prompt', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+  
+  @media (prefers-color-scheme:dark){
+    :root{ --paper: #1a1a1a; --card: #242424; --ink: #FAF7F2; --ink-2: #C8BEB4; --muted: #8A8884; --line: rgba(255, 255, 255, 0.1); --line-soft: rgba(255, 255, 255, 0.05); --accent: #FC6A27; --accent-soft: rgba(252, 106, 39, 0.15); --down: #f43f5e; --up: #10b981; --warn: #f59e0b; --cyan: #06b6d4;}
+  }
+  :root[data-theme="dark"]{ --paper: #1a1a1a; --card: #242424; --ink: #FAF7F2; --ink-2: #C8BEB4; --muted: #8A8884; --line: rgba(255, 255, 255, 0.1); --line-soft: rgba(255, 255, 255, 0.05); --accent: #FC6A27; --accent-soft: rgba(252, 106, 39, 0.15); --down: #f43f5e; --up: #10b981; --warn: #f59e0b; --cyan: #06b6d4;}
+  :root[data-theme="light"]{ --paper: #FAF7F2; --card: #FFFFFF; --ink: #1A1A1A; --ink-2: #404040; --muted: #525252; --line: rgba(200, 190, 180, 0.4); --line-soft: rgba(200, 190, 180, 0.15); --accent: #d94a0d; --accent-soft: rgba(217, 74, 13, 0.08); --down: #e11d48; --up: #059669; --warn: #d97706; --cyan: #0891b2;}
+
+  *{box-sizing:border-box;font-family:var(--sans)}
+  body{margin:0;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;transition:background 0.4s ease;}
+  html{scroll-behavior:smooth;scroll-padding-top:100px}
+  
+  .ambient-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: radial-gradient(circle at 50% 0%, rgba(252,106,39,0.05) 0%, transparent 80%); pointer-events: none; }
+  
+  /* Navigation */
+  .dock-container { position: sticky; top: 24px; z-index: 1000; display: flex; justify-content: center; padding: 0 20px; margin-bottom: 40px;}
+  .glass-dock { display: flex; align-items: center; gap: 4px; padding: 6px 8px; background: color-mix(in srgb, var(--card) 85%, transparent); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-radius: 999px; border: 1px solid var(--line); box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.08); max-width: 100%; overflow-x: auto; }
+  .glass-dock::-webkit-scrollbar { display: none; }
+  .nav-brand-logo { display: flex; align-items: center; padding-left: 6px; padding-right: 14px; border-right: 1px solid var(--line); margin-right: 6px; text-decoration: none; }
+  .nav-brand-logo img { border-radius: 50%; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: 0.3s; }
+  .nav-brand-logo:hover img { transform: scale(1.05); }
+  .dock-link { color: var(--ink-2); text-decoration: none; font-size: 0.88rem; font-weight: 500; padding: 8px 20px; border-radius: 999px; white-space: nowrap; transition: all 0.4s var(--ease-linear); text-transform: uppercase;}
+  .dock-link:hover { color: var(--ink); background: var(--line-soft); }
+  .dock-link.active { color: var(--card); background: var(--ink); font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+
+  /* Layout - ขยายกว้างสุดๆ เป็น 1440px เพื่อให้ตารางเรียงสวย ไม่เบียด */
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 0 40px 96px; }
+  
+  /* Hero Header */
+  header.top{padding:80px 40px;margin-bottom:40px;border:1px solid var(--line);border-radius:32px;background:var(--card);box-shadow:var(--shadow-card);text-align:center;}
+  .eyebrow{display:inline-block;padding:8px 24px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;background:var(--paper);color:var(--accent);border:1px solid var(--line);margin-bottom:16px;}
+  h1{font-size:clamp(28px,4.5vw,48px);line-height:1.2;margin:0 0 .1em;font-weight:900;letter-spacing:-1px;color:var(--ink); text-transform: uppercase;}
+  .sub-headline { color: var(--ink-2); font-size: 1.15rem; font-weight: 500; margin-top: 16px; line-height: 1.6; max-width: 800px; margin-inline: auto;}
+
+  /* Calculator Section Styles */
+  .calc-section {
+    background: var(--card);
+    border-radius: 32px;
+    padding: 48px 40px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-card);
+    margin-bottom: 40px;
+  }
+  .calc-section h2 { font-size: 24px; margin: 0 0 16px; font-weight: 800; color: var(--ink); }
+  .calc-section h3 { font-size: 1.25rem; font-weight: 800; color: var(--ink); margin: 40px 0 20px; border-bottom: 2px solid var(--line-soft); padding-bottom: 8px;}
+  .calc-section p { color: var(--ink-2); margin-bottom: 20px; font-size: 1.05rem; font-weight: 500;}
+
+  /* Mermaid Box */
+  .mermaid-box {
+    background: #1a1a1a;
+    padding: 24px;
+    border-radius: 24px;
+    border: 1px solid var(--line);
+    margin-bottom: 40px;
+    text-align: center;
+    overflow-x: auto;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+  }
+
+  /* Config Panel */
+  .config-panel {
+    background-color: var(--paper);
+    padding: 32px;
+    border-radius: 24px;
+    border: 1px solid var(--line);
+    margin-bottom: 32px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 20px;
+    align-items: flex-end;
+  }
+
+  .input-group { display: flex; flex-direction: column; gap: 8px; }
+  .input-group label { font-size: 12px; color: var(--ink-2); font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;}
+  .input-group input {
+    background-color: var(--card);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: var(--mono);
+    outline: none;
+    transition: all 0.3s;
+  }
+  .input-group input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+  .btn-calc {
+    background-color: var(--ink);
+    color: var(--card);
+    border: 1px solid var(--ink);
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    height: 48px;
+  }
+  .btn-calc:hover { background-color: var(--accent); border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.1);}
+
+  /* Result Table (ขยายเต็ม 100% ไม่บีบข้อความ) */
+  .table-container {
+    width: 100%;
+    overflow-x: auto;
+    background-color: var(--card);
+    border-radius: 24px;
+    border: 1px solid var(--line);
+    -webkit-overflow-scrolling: touch; 
+  }
+
+  table.calc-table { 
+    width: 100%; 
+    min-width: 1200px; /* บังคับความกว้างขั้นต่ำ 1200px ป้องกันตารางบีบอัดจนเละ */
+    border-collapse: collapse; 
+    font-size: 1rem; /* เพิ่มขนาดตัวอักษรให้อ่านง่าย */
+    text-align: right; 
+  }
+
+  table.calc-table th, table.calc-table td { 
+    padding: 18px 16px; 
+    border-bottom: 1px solid var(--line); 
+    white-space: nowrap; /* ห้ามข้อความตัดบรรทัด */
+  }
+
+  table.calc-table th { 
+    color: var(--muted); 
+    font-weight: 800; 
+    text-align: center; 
+    background-color: var(--paper); 
+    font-size: 0.85rem; 
+    text-transform: uppercase; 
+    letter-spacing: 0.5px;
+  }
+
+  table.calc-table td { 
+    font-family: var(--mono); 
+    color: var(--ink-2); 
+    font-weight: 600;
+  }
+
+  table.calc-table th:first-child, table.calc-table td:first-child { 
+    padding-left: 24px;
+    text-align: center; 
+    font-weight: 800; 
+    color: var(--ink); 
+    font-family: var(--sans);
+  }
+  table.calc-table th:last-child, table.calc-table td:last-child {
+    padding-right: 24px;
+  }
+
+  table.calc-table tr:hover { background-color: var(--accent-soft); }
+
+  .txt-accent { color: var(--accent); font-weight: 800; font-size: 1.05rem; }
+  .txt-red { color: var(--down); font-weight: 800; }
+
+  /* Explanation List */
+  ul.plain { margin: 0; padding: 0; list-style: none; }
+  ul.plain li { margin-bottom: 16px; font-size: 1.05rem; color: var(--ink-2); display: flex; align-items: flex-start; gap: 10px; font-weight: 500; line-height: 1.7;}
+  ul.plain li::before { content: "→"; color: var(--accent); font-weight: 800; }
+  ul.plain b { color: var(--ink); font-weight: 800;}
+
+  footer.end { border-top: 1px solid var(--line); padding-top: 32px; color: var(--muted); font-size: 13px; text-align: center; font-weight: 600; margin-top: 40px;}
+
+  @media(max-width:768px) {
+    .wrap { padding: 0 16px 60px; }
+    header.top { padding: 50px 20px; border-radius: 24px; }
+    .calc-section { padding: 32px 16px; border-radius: 24px; }
+    .config-panel { padding: 20px; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="ambient-canvas"></div>
+
+<!-- Floating Glass Navigation Dock (Standardized Universal Menu) -->
+<div class="dock-container">
+  <nav class="glass-dock">
+      <a href="/" class="nav-brand-logo" aria-label="Home">
+        <img src="/media/apple-touch-icon.png" alt="BugTraderYai Logo" width="32" height="32">
+      </a>
+      <a href="/" class="dock-link">หน้าแรก</a>
+      <a href="/intelligence-hub.html" class="dock-link" style="color: var(--accent); font-weight: 700;">🔥 500 คำถาม</a>
+      <a href="/porthub.html" class="dock-link">Porthub</a>
+      <a href="/live.html" class="dock-link">Live</a>
+      <a href="/manual.html" class="dock-link">คู่มือการใช้งาน</a>
+      <a href="/partners.html" class="dock-link">Partners</a>
+      <a href="/ea-system-philosophy.html" class="dock-link">ปรัชญา</a>
+      <a href="/systems.html" class="dock-link">Systems</a>
+      <a href="/why-most-ea-users-fail.html" class="dock-link">ทำไมถึงเจ๊ง</a>
+      <a href="/anti-ea-faq.html" class="dock-link">FAQ</a>
+      <a href="/about.html" class="dock-link">รู้จักเรา</a>
+  </nav>
+</div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">INTERACTIVE TOOL</div>
+    <h1>MULTI LOT + MONEY MANAGEMENT</h1>
+    <p class="sub-headline">กลยุทธ์การบริหารเงินทุนสำหรับการเทรดขั้นสูง คำนวณความเสี่ยงและ Drawdown ล่วงหน้าอย่างแม่นยำ</p>
+  </header>
+
+  <div class="calc-section">
+    <h2>หลักการทำงานเชิงระบบ (Systematic Logic)</h2>
+    <p>การประยุกต์ใช้ระบบ Multi Lot หรือที่รู้จักในนามของระบบ Martingale และ Grid Trading จำเป็นต้องอาศัยการทำ Money Management (MM) ที่มีความแม่นยำสูง เพื่อป้องกันความเสี่ยงจากสภาวะตลาดผันผวน การคำนวณขนาดไม้ (Lot Size) ที่เพิ่มขึ้นในแต่ละระดับ (Level) แบบทวีคูณ จะส่งผลโดยตรงต่ออัตราการใช้ Margin และระดับการขาดทุนสะสม (Drawdown) การมีเครื่องมือคำนวณล่วงหน้าช่วยให้นักลงทุนสามารถวางแผนความเสี่ยง กำหนดจุดตัดขาดทุน (Stop Out) และหาจุดคุ้มทุน (Break-even Point) ได้อย่างมีประสิทธิภาพเชิงสถิติโดยไม่ต้องอาศัยการคาดเดา</p>
+
+    <h3>Advanced Schema Graph</h3>
+    <div class="mermaid-box">
+      <div class="mermaid">
+        graph LR
+            A[Start Lot & Multiplier] --> B(คำนวณ Lot Size สะสม)
+            C[Balance & ระยะห่าง] --> D(คำนวณ Drawdown)
+            B --> E{Risk Engine}
+            D --> E
+            E -- ปลอดภัย --> F[ดำเนินการต่อ]
+            E -- ทุนหมด --> G[Stop Out]
+      </div>
+    </div>
+
+    <h3>ระบบประมวลผล (Calculator)</h3>
+    <div class="config-panel">
+        <div class="input-group">
+            <label for="sys_startLot">Start Lot</label>
+            <input type="number" id="sys_startLot" step="0.01" value="0.01">
+        </div>
+        <div class="input-group">
+            <label for="sys_multiLot">Multi Lot</label>
+            <input type="number" id="sys_multiLot" step="0.1" value="2.0">
+        </div>
+        <div class="input-group">
+            <label for="sys_balance">Balance</label>
+            <input type="number" id="sys_balance" step="1000" value="1000000">
+        </div>
+        <div class="input-group">
+            <label for="sys_spread">Spread</label>
+            <input type="number" id="sys_spread" step="1" value="37">
+        </div>
+        <div class="input-group">
+            <label for="sys_distance">ระยะไม้ถัดไป</label>
+            <input type="number" id="sys_distance" step="100" value="500">
+        </div>
+        <div class="input-group">
+            <label for="sys_maxOrders">จำนวนไม้สูงสุด</label>
+            <input type="number" id="sys_maxOrders" step="1" value="25">
+        </div>
+        <button class="btn-calc" onclick="executeSystem()">ประมวลผลระบบ</button>
+    </div>
+
+    <div class="table-container">
+        <table class="calc-table">
+            <thead>
+                <tr>
+                    <th>Order</th>
+                    <th>Start Lot</th>
+                    <th>Multi Lot</th>
+                    <th>ผลลัพธ์</th>
+                    <th>Lot Size</th>
+                    <th>Lot สะสม</th>
+                    <th>ทุน (Balance)</th>
+                    <th>Spread</th>
+                    <th>ระยะสะสม</th>
+                    <th>ขาดทุนสะสมรวม</th>
+                    <th>DD%</th>
+                </tr>
+            </thead>
+            <tbody id="sys_resultBody">
+                <!-- Data is dynamically rendered here via JS -->
+            </tbody>
+        </table>
+    </div>
+
+    <h3 style="margin-top: 60px;">พารามิเตอร์และการแปลผลลัพธ์</h3>
+    <p>เพื่อให้การทำความเข้าใจระบบมีความสมบูรณ์ ต้องมีการอธิบายตัวแปรที่ส่งผลต่อการจำลองระบบดังนี้:</p>
+    <ul class="plain">
+      <li><b>Lot Size (ระดับการเปิดออเดอร์):</b> แสดงขนาดของสัญญาในแต่ละไม้ อัลกอริทึมจะคูณด้วยทศนิยมและแสดงผลลัพธ์ที่ปัดเศษตามมาตรฐานเซิร์ฟเวอร์จริง (Rounding System)</li>
+      <li><b>Lot สะสม (Cumulative Volume):</b> จำนวนสัญญาที่เปิดอยู่ในระบบทั้งหมด เป็นตัวแปรสำคัญที่ใช้คำนวณการแกว่งตัวของเงินทุน หาก Lot สะสมมีขนาดใหญ่ การขยับของราคาเพียงเล็กน้อยจะส่งผลกระทบต่อ Balance อย่างรุนแรง</li>
+      <li><b>ขาดทุนสะสมรวม &amp; DD% (Drawdown Metrics):</b> คือการแสดงผลความเสียหาย ณ เวลาที่ราคาวิ่งผิดทางไปตามระยะ (Distance) ที่กำหนด หากเปอร์เซ็นต์ DD วิ่งเข้าใกล้ 100% นั่นคือจุดวิกฤตที่นำไปสู่สภาวะล้างพอร์ต (Stop Out) ซึ่งช่วยให้นักลงทุนสามารถปรับแก้ค่า Start Lot หรือ Multi Lot ได้ทันท่วงทีก่อนลงสนามจริง</li>
+    </ul>
+  </div>
+
+  <footer class="end">
+    <p>© 2026 BUGTRADERYAI · SYSTEMATIC RISK ARCHITECTURE</p>
+    <p style="font-family: var(--mono); font-size: 11px; margin-top: 10px; color: var(--accent);">[ CALCULATOR ENGINE ACTIVE ]</p>
+  </footer>
+</div>
+
+<!-- Theme Toggle Button -->
+<button id="themeBtn" type="button" aria-label="Toggle Dark/Light Mode" style="position:fixed;right:24px;bottom:24px;z-index:20;font-family:var(--sans);font-size:12px;font-weight:800;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 20px;cursor:pointer;box-shadow:var(--shadow-ambient);transition:0.3s;">Dark Mode</button>
+
+<script>
+  // 1. Theme Toggle Logic
+  (function(){
+    var b=document.getElementById("themeBtn"),r=document.documentElement;
+    function dark(){return r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches);}
+    function label(){b.textContent=dark()?"Light Mode":"Dark Mode";}
+    b.addEventListener("click",function(){r.setAttribute("data-theme",dark()?"light":"dark");label();});
+    label();
+  })();
+
+  // 2. Calculator Logic
+  function executeSystem() {
+      const startLot = parseFloat(document.getElementById('sys_startLot').value) || 0;
+      const multiLot = parseFloat(document.getElementById('sys_multiLot').value) || 0;
+      const balance = parseFloat(document.getElementById('sys_balance').value) || 0;
+      const spread = parseFloat(document.getElementById('sys_spread').value) || 0;
+      const distance = parseFloat(document.getElementById('sys_distance').value) || 0;
+      const maxOrders = parseInt(document.getElementById('sys_maxOrders').value) || 0;
+
+      const tbody = document.getElementById('sys_resultBody');
+      tbody.innerHTML = ''; 
+
+      let prevCumLot = 0;
+      let cumLot = 0;
+      let totalLoss = 0;
+
+      for (let i = 1; i <= maxOrders; i++) {
+          let exactLot = startLot * Math.pow(multiLot, i - 1);
+          let lotSize = Math.round(exactLot * 100) / 100;
+          let currentDistance = distance * i;
+
+          if (i > 1) {
+              totalLoss -= (prevCumLot * distance);
+          }
+
+          cumLot += lotSize;
+
+          let currentBalance = balance + totalLoss;
+          if (currentBalance < 0) currentBalance = 0;
+
+          let ddPercent = 0;
+          if (balance > 0) {
+              ddPercent = (Math.abs(totalLoss) / balance) * 100;
+          }
+
+          const formatDecimals = (num, dec) => num.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+          
+          const row = document.createElement('tr');
+          row.innerHTML = `
+              <td>${i}</td>
+              <td>${formatDecimals(startLot, 2)}</td>
+              <td>${i === 1 ? '-' : formatDecimals(multiLot, 1)}</td>
+              <td>${formatDecimals(exactLot, 8)}</td>
+              <td class="txt-accent">${formatDecimals(lotSize, 2)}</td>
+              <td>${formatDecimals(cumLot, 2)}</td>
+              <td>${formatDecimals(currentBalance, 0)}</td>
+              <td>${spread}</td>
+              <td>${formatDecimals(currentDistance, 0)}</td>
+              <td class="${totalLoss < 0 ? 'txt-red' : ''}">${formatDecimals(totalLoss, 0)}</td>
+              <td>${Math.floor(ddPercent)}</td>
+          `;
+          tbody.appendChild(row);
+
+          prevCumLot = cumLot;
+          
+          if (currentBalance <= 0) {
+              break; 
+          }
+      }
+  }
+
+  // Execute calculation immediately when the page loads
+  document.addEventListener("DOMContentLoaded", executeSystem);
+</script>
+
+</body>
+</html>

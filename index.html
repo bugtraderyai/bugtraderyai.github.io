@@ -1,742 +1,1745 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" class="scroll-smooth" data-theme="1">
 <head>
   <meta charset="UTF-8" />
-  <meta name="google-site-verification" content="_ZVkMH7efLNyDOvZowNRBDQ_XYNkdWktE_PxKr0DVPs" />
-  <title>EA ไม่ได้อันตราย | bugtraderyai — Systematic Intelligence</title>
-  <meta name="description" content="มุมมองเชิงระบบเกี่ยวกับ EA ความเสี่ยง และการใช้งานอย่างรับผิดชอบ โดย bugtraderyai" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- Canonical & Social Meta -->
+  <title>Bug Trader Yai | คู่มือระบบเทรดอัตโนมัติ (EA) และวิศวกรรมบริหารความเสี่ยง</title>
+  <meta name="description" content="เข้าใจกลไกระบบก่อนปล่อย EA ทำงานแทนคุณ — เส้นทางเรียนรู้ 6 ขั้นตอน คลังความรู้ 500 ข้อ สถิติพอร์ตจริง และเครื่องมือคำนวณ Drawdown สำหรับเทรดเดอร์สายระบบ" />
   <link rel="canonical" href="https://bugtraderyai.com/" />
-  <meta property="og:locale" content="th_TH" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="EA ไม่ได้อันตราย | bugtraderyai — Systematic Intelligence" />
-  <meta property="og:description" content="มุมมองเชิงระบบเกี่ยวกับ EA ความเสี่ยง และการใช้งานอย่างรับผิดชอบ โดย bugtraderyai" />
-  <meta property="og:url" content="https://bugtraderyai.com/" />
-  <meta property="og:site_name" content="bugtraderyai" />
-  <meta property="og:image" content="https://bugtraderyai.com/media/apple-touch-icon.png" />
 
-  <!-- Favicon & Icons -->
-  <link rel="apple-touch-icon" sizes="180x180" href="/media/apple-touch-icon.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/media/favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="/media/favicon-16x16.png" />
-
-  <!-- Google Fonts (display=swap added for CLS fix) -->
+  <!-- Google Fonts: Prompt, Sarabun & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <style>
-    /* ===== WORLD-CLASS HI-END IVORY GLASS TOKENS (ACCESSIBILITY UPDATED) ===== */
-    :root {
-      --bg-base: #FAF7F2;
-      --bg-surface: #FFFFFF;
-      --bg-surface-translucent: rgba(255, 255, 255, 0.75);
-      --bg-accent-soft: rgba(252, 106, 39, 0.06);
-
-      --color-charcoal: #1A1A1A; /* เข้มขึ้นเพื่อ Contrast ที่ดีกว่า */
-      --color-body: #525252;
-      --color-subtle: #525252; /* ปรับให้เข้มขึ้นสำหรับ Accessibility */
-      
-      --accent-orange: #d94a0d; /* ปรับสีส้มให้เข้มขึ้นเพื่อให้อ่านง่ายบนพื้นสว่าง */
-      --accent-orange-hover: #b93d08;
-      --accent-glow: rgba(217, 74, 13, 0.25);
-
-      --border-light: rgba(200, 190, 180, 0.4);
-      --border-glass: rgba(255, 255, 255, 0.8);
-      --border-active: rgba(217, 74, 13, 0.4);
-
-      --radius-pill: 9999px;
-      --radius-xl: 32px;
-      --radius-lg: 24px;
-      --radius-md: 16px;
-
-      --shadow-ambient: 0 30px 60px -12px rgba(31, 31, 31, 0.08);
-      --shadow-card: 0 10px 30px -5px rgba(31, 31, 31, 0.04), 0 2px 6px -1px rgba(31, 31, 31, 0.02);
-      --shadow-button: 0 12px 28px -6px rgba(31, 31, 31, 0.25);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Prompt', 'Plus Jakarta Sans', -apple-system, sans-serif;
-      background-color: var(--bg-base);
-      color: var(--color-charcoal);
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    /* 🌐 Ambient Luxury Aura Gradient Background */
-    .ambient-canvas {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      z-index: -1;
-      background: 
-        radial-gradient(circle at 50% -20%, rgba(217, 74, 13, 0.06) 0%, transparent 70%),
-        radial-gradient(circle at 90% 60%, rgba(200, 190, 180, 0.15) 0%, transparent 50%),
-        radial-gradient(circle at 10% 80%, rgba(217, 74, 13, 0.04) 0%, transparent 40%);
-      pointer-events: none;
-    }
-
-    /* 🧭 Floating Dock Navigation */
-    .dock-container {
-      position: sticky;
-      top: 24px;
-      z-index: 1000;
-      display: flex;
-      justify-content: center;
-      padding: 0 20px;
-    }
-
-    .glass-dock {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding: 6px 8px;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-light);
-      box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.08);
-      overflow-x: auto;
-      max-width: 100%;
-    }
-
-    .glass-dock::-webkit-scrollbar { display: none; }
-
-    /* Logo in Nav */
-    .nav-brand-logo {
-      display: flex;
-      align-items: center;
-      padding-left: 6px;
-      padding-right: 14px;
-      border-right: 1px solid var(--border-light);
-      margin-right: 6px;
-      text-decoration: none;
-    }
-    .nav-brand-logo img {
-      border-radius: 50%;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-      transition: 0.3s;
-    }
-    .nav-brand-logo:hover img { transform: scale(1.05); }
-
-    .dock-link {
-      color: var(--color-body);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      padding: 8px 18px;
-      border-radius: var(--radius-pill);
-      white-space: nowrap;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .dock-link:hover {
-      color: var(--color-charcoal);
-      background: rgba(200, 190, 180, 0.15);
-    }
-
-    .dock-link.active {
-      color: #ffffff;
-      background: var(--color-charcoal);
-      font-weight: 700;
-      box-shadow: 0 4px 12px rgba(31, 31, 31, 0.15);
-    }
-
-    .main-container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 40px 24px 120px;
-    }
-
-    /* 💎 Hi-End Dramatic Hero Section */
-    .hero-wrapper {
-      text-align: center;
-      padding: 80px 10px 60px;
-      position: relative;
-    }
-
-    /* Accessibility Fixed for Labels */
-    .pill-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 22px;
-      background: var(--bg-surface);
-      border-radius: var(--radius-pill);
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--color-charcoal);
-      border: 1px solid var(--border-light);
-      box-shadow: var(--shadow-card);
-      margin-bottom: 32px;
-    }
-
-    .hero-title {
-      font-size: clamp(42px, 7vw, 72px);
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -2px;
-      color: var(--color-charcoal);
-      margin-bottom: 24px;
-    }
-
-    .hero-title span {
-      background: linear-gradient(135deg, var(--color-charcoal) 30%, var(--accent-orange) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-subtitle {
-      font-size: clamp(18px, 2.8vw, 24px);
-      font-weight: 500;
-      color: var(--color-body);
-      max-width: 720px;
-      margin: 0 auto 40px;
-      line-height: 1.55;
-    }
-
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    /* 🔘 Capsule Action Buttons */
-    .btn-capsule {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 16px 38px;
-      border-radius: var(--radius-pill);
-      text-decoration: none;
-      font-size: 1rem;
-      font-weight: 700;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      cursor: pointer;
-      min-height: 56px; /* 👈 เพิ่มบรรทัดนี้ลงไป! */
-      box-sizing: border-box; /* 👈 เพิ่มบรรทัดนี้ลงไป! */
-    }
-
-    /* Primary Button Accessibility Fix */
-    .btn-primary {
-      background: var(--color-charcoal);
-      color: #ffffff !important;
-      box-shadow: var(--shadow-button);
-    }
-
-    .btn-primary:hover {
-      background: #000000;
-      transform: translateY(-3px);
-      box-shadow: 0 16px 36px -4px rgba(0, 0, 0, 0.45);
-    }
-
-    .btn-secondary {
-      background: var(--bg-surface);
-      color: var(--color-charcoal) !important;
-      border: 1px solid var(--border-light);
-      box-shadow: var(--shadow-card);
-    }
-
-    .btn-secondary:hover {
-      background: #FFFFFF;
-      border-color: var(--accent-orange);
-      color: var(--accent-orange) !important;
-      transform: translateY(-3px);
-    }
-
-    /* 🍱 Asymmetric Bento Grid Architecture */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 24px;
-      margin-top: 40px;
-    }
-
-    .bento-card {
-      background: var(--bg-surface-translucent);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-radius: var(--radius-xl);
-      padding: 48px 42px;
-      border: 1px solid var(--border-light);
-      box-shadow: var(--shadow-card);
-      position: relative;
-      overflow: hidden;
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-      color: var(--color-charcoal);
-    }
-
-    .bento-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0; height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(217, 74, 13, 0.3), transparent);
-      opacity: 0;
-      transition: opacity 0.35s ease;
-    }
-
-    .bento-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-ambient);
-      border-color: var(--border-active);
-    }
-
-    .bento-card:hover::before { opacity: 1; }
-
-    .col-12 { grid-column: span 12; }
-    .col-8 { grid-column: span 8; }
-    .col-4 { grid-column: span 4; }
-
-    /* Accessibility Fixed for Labels */
-    .card-label {
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--color-charcoal);
-      margin-bottom: 14px;
-      display: block;
-    }
-
-    .card-title {
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--color-charcoal);
-      letter-spacing: -0.5px;
-      margin-bottom: 16px;
-      line-height: 1.3;
-    }
-
-    .card-desc {
-      color: var(--color-body);
-      font-size: 1rem;
-      line-height: 1.75;
-    }
-
-    /* 📊 Metric Counters Spotlight Card */
-    .metric-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      margin-top: 24px;
-    }
-
-    .metric-box {
-      background: var(--bg-surface);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      border: 1px solid var(--border-light);
-      text-align: left;
-    }
-
-    .metric-val {
-      font-size: 2.2rem;
-      font-weight: 800;
-      color: var(--color-charcoal);
-      line-height: 1;
-      letter-spacing: -1px;
-    }
-
-    .metric-val span {
-      color: var(--accent-orange);
-    }
-
-    /* Accessibility Fixed */
-    .metric-lbl {
-      font-size: 0.9rem;
-      color: var(--color-charcoal);
-      margin-top: 8px;
-      font-weight: 700;
-    }
-
-    /* 💡 Tooltip */
-    .tooltip {
-      position: relative;
-      display: inline-block;
-      color: var(--accent-orange);
-      font-weight: 700;
-      border-bottom: 1.5px dashed var(--accent-orange);
-      cursor: help;
-    }
-
-    .tooltip .tooltiptext {
-      visibility: hidden;
-      width: 280px;
-      background-color: var(--color-charcoal);
-      color: #ffffff;
-      text-align: left;
-      border-radius: var(--radius-md);
-      padding: 14px 18px;
-      position: absolute;
-      z-index: 100;
-      bottom: 135%;
-      left: 50%;
-      transform: translateX(-50%);
-      opacity: 0;
-      transition: all 0.25s ease;
-      font-size: 0.9rem;
-      line-height: 1.5;
-      font-weight: 400;
-      box-shadow: var(--shadow-ambient);
-    }
-
-    .tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
-
-    /* 📂 Sleek Accordion */
-    .accordion-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 28px;
-    }
-
-    .accordion-item {
-      background: var(--bg-surface);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border-light);
-      overflow: hidden;
-      transition: all 0.25s ease;
-    }
-
-    .accordion-header {
-      padding: 22px 28px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--color-charcoal);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      user-select: none;
-    }
-
-    .accordion-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: var(--radius-pill);
-      background: var(--bg-base);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      color: var(--accent-orange);
-      transition: transform 0.3s ease;
-    }
-
-    .accordion-content {
-      max-height: 0;
-      padding: 0 28px;
-      overflow: hidden;
-      transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), padding 0.3s ease;
-      color: var(--color-body);
-      font-size: 1rem;
-      line-height: 1.75;
-    }
-
-    /* 🛡️ Anti-Greed Red Banner */
-    .anti-greed-card {
-      background: #FFFFFF;
-      border-radius: var(--radius-xl);
-      padding: 48px 40px;
-      border: 1px solid rgba(225, 29, 72, 0.25);
-      box-shadow: var(--shadow-card);
-      text-align: center;
-    }
-
-    .anti-greed-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 18px;
-      border-radius: var(--radius-pill);
-      background: #FFF1F2;
-      color: #E11D48;
-      font-size: 0.85rem;
-      font-weight: 800;
-      margin-bottom: 16px;
-    }
-
-    /* 🔗 Navigation Action Cards */
-    .quick-links {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-top: 24px;
-    }
-
-    .quick-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 24px 28px;
-      background: var(--bg-surface);
-      border-radius: var(--radius-lg);
-      text-decoration: none;
-      color: var(--color-charcoal);
-      font-weight: 700;
-      border: 1px solid var(--border-light);
-      transition: all 0.25s ease;
-      font-size: 1.05rem;
-    }
-
-    .quick-card:hover {
-      border-color: var(--accent-orange);
-      color: var(--accent-orange);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-card);
-    }
-
-    /* 🦶 Footer */
-    footer {
-      text-align: center;
-      padding: 80px 20px 40px;
-      color: var(--color-subtle);
-      font-size: 0.9rem;
-      border-top: 1px solid var(--border-light);
-      margin-top: 80px;
-      font-weight: 500;
-    }
-
-    .footer-brand {
-      font-weight: 800;
-      color: var(--color-charcoal);
-      margin-bottom: 8px;
-      font-size: 1.1rem;
-      letter-spacing: -0.5px;
-    }
-
-    @media (max-width: 900px) {
-      .col-8, .col-4 { grid-column: span 12; }
-      .bento-card { padding: 32px 24px; }
-      .hero-wrapper { padding: 40px 10px 30px; }
-      .quick-links, .metric-grid { grid-template-columns: 1fr; }
-    }
-  </style>
-
-  <!-- Google Analytics (Async by default) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GD0H18D9JE"></script>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-GD0H18D9JE');
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Sarabun', 'Prompt', 'sans-serif'],
+            display: ['Prompt', 'Sarabun', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
   </script>
 
-  <!-- Advanced Schema Graph -->
+  <!-- JSON-LD Schema: Organization, WebSite, WebApplication & 6-Step Reading Path -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Organization",
+        "@id": "https://bugtraderyai.com/#organization",
+        "name": "Bug Trader Yai",
+        "url": "https://bugtraderyai.com",
+        "description": "แพลตฟอร์มความรู้และวิศวกรรมความเสี่ยงสำหรับระบบเทรดอัตโนมัติ (Expert Advisors) เน้นความเข้าใจเชิงกลไก คณิตศาสตร์ Money Management และสถิติจริง"
+      },
+      {
         "@type": "WebSite",
         "@id": "https://bugtraderyai.com/#website",
         "url": "https://bugtraderyai.com/",
-        "name": "bugtraderyai",
-        "description": "EA Intelligence Hub | Systematic Risk Architecture",
-        "publisher": {
-          "@type": "Organization",
-          "name": "BugTraderYai Enterprise",
-          "url": "https://bugtraderyai.com/"
-        }
+        "name": "Bug Trader Yai",
+        "publisher": { "@id": "https://bugtraderyai.com/#organization" },
+        "inLanguage": "th"
       },
       {
-        "@type": "WebPage",
-        "@id": "https://bugtraderyai.com/#webpage",
+        "@type": "WebApplication",
+        "@id": "https://bugtraderyai.com/#webapp",
+        "name": "Bug Trader Yai — EA Risk Architecture & Guided Learning Hub",
         "url": "https://bugtraderyai.com/",
-        "name": "EA ไม่ได้อันตราย | bugtraderyai — Systematic Intelligence",
-        "isPartOf": {
-          "@id": "https://bugtraderyai.com/#website"
-        },
-        "description": "มุมมองเชิงระบบเกี่ยวกับ EA ความเสี่ยง และการใช้งานอย่างรับผิดชอบ โดย bugtraderyai"
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web Browser",
+        "inLanguage": "th",
+        "publisher": { "@id": "https://bugtraderyai.com/#organization" }
+      },
+      {
+        "@type": "ItemList",
+        "name": "เส้นทางเรียนรู้ระบบ EA 6 ขั้นตอน",
+        "itemListOrder": "https://schema.org/ItemListOrderAscending",
+        "numberOfItems": 6,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "ทำไมคนส่วนใหญ่ถึงพัง", "url": "https://bugtraderyai.com/why-most-ea-users-fail.html" },
+          { "@type": "ListItem", "position": 2, "name": "ปรัชญาและภาพรวมระบบ", "url": "https://bugtraderyai.com/ea-system-philosophy.html" },
+          { "@type": "ListItem", "position": 3, "name": "คู่มือและตรรกะ 500 ข้อ", "url": "https://bugtraderyai.com/manual.html" },
+          { "@type": "ListItem", "position": 4, "name": "คณิตศาสตร์ Money Management", "url": "https://bugtraderyai.com/money-management.html" },
+          { "@type": "ListItem", "position": 5, "name": "พิสูจน์สถิติพอร์ตจริง", "url": "https://bugtraderyai.com/porthub.html" },
+          { "@type": "ListItem", "position": 6, "name": "กติกาพาร์ทเนอร์และข้อควรระวัง", "url": "https://bugtraderyai.com/partners.html" }
+        ]
       }
     ]
   }
   </script>
+
+  <style>
+    /* =========================================================================
+       4 EDITORIAL LIGHT THEMES (CRISP WHITE & INK BLACK + MIXED ACCENTS)
+       ========================================================================= */
+    :root,
+    [data-theme="1"] {
+      --bg-canvas: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-surface-2: #F3F4F6;
+      --border-subtle: #E5E7EB;
+      --text-primary: #14171F;
+      --text-secondary: #4B5563;
+      --accent-primary: #1D4ED8;
+      --accent-secondary: #B45309;
+      --accent-primary-rgb: 29, 78, 216;
+      --accent-secondary-rgb: 180, 83, 9;
+      --ink-btn-bg: #14171F;
+      --ink-btn-text: #FFFFFF;
+    }
+
+    [data-theme="2"] {
+      --bg-canvas: #FFFFFF;
+      --bg-surface: #F8FAFC;
+      --bg-surface-2: #F1F5F9;
+      --border-subtle: #E2E8F0;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --accent-primary: #059669;
+      --accent-secondary: #D97706;
+      --accent-primary-rgb: 5, 150, 105;
+      --accent-secondary-rgb: 217, 119, 6;
+      --ink-btn-bg: #0F172A;
+      --ink-btn-text: #FFFFFF;
+    }
+
+    [data-theme="3"] {
+      --bg-canvas: #F7F7F8;
+      --bg-surface: #FFFFFF;
+      --bg-surface-2: #F4F4F5;
+      --border-subtle: #E4E4E7;
+      --text-primary: #18181B;
+      --text-secondary: #52525B;
+      --accent-primary: #4338CA;
+      --accent-secondary: #E11D48;
+      --accent-primary-rgb: 67, 56, 202;
+      --accent-secondary-rgb: 225, 29, 72;
+      --ink-btn-bg: #18181B;
+      --ink-btn-text: #FFFFFF;
+    }
+
+    [data-theme="4"] {
+      --bg-canvas: #FCFBF7;
+      --bg-surface: #FFFFFF;
+      --bg-surface-2: #F5F5F4;
+      --border-subtle: #E7E5E4;
+      --text-primary: #1C1917;
+      --text-secondary: #57534E;
+      --accent-primary: #0F766E;
+      --accent-secondary: #C2410C;
+      --accent-primary-rgb: 15, 118, 110;
+      --accent-secondary-rgb: 194, 65, 12;
+      --ink-btn-bg: #1C1917;
+      --ink-btn-text: #FFFFFF;
+    }
+
+    * {
+      transition: background-color 0.22s ease, border-color 0.22s ease, color 0.18s ease, box-shadow 0.22s ease;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Theme Token Utilities */
+    .t-canvas { background-color: var(--bg-canvas); }
+    .t-surface { background-color: var(--bg-surface); }
+    .t-surface-2 { background-color: var(--bg-surface-2); }
+    .t-border { border-color: var(--border-subtle); }
+    .t-text { color: var(--text-primary); }
+    .t-muted { color: var(--text-secondary); }
+    .t-primary { color: var(--accent-primary); }
+    .t-secondary { color: var(--accent-secondary); }
+
+    .t-ink-btn {
+      background-color: var(--ink-btn-bg);
+      color: var(--ink-btn-text);
+    }
+    .t-ink-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .t-badge-primary {
+      background-color: rgba(var(--accent-primary-rgb), 0.1);
+      color: var(--accent-primary);
+      border: 1px solid rgba(var(--accent-primary-rgb), 0.26);
+    }
+
+    .t-badge-secondary {
+      background-color: rgba(var(--accent-secondary-rgb), 0.1);
+      color: var(--accent-secondary);
+      border: 1px solid rgba(var(--accent-secondary-rgb), 0.26);
+    }
+
+    /* Floating Morphing Pill Navbar (Crisp White Editorial Glass) */
+    .morph-nav-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding: 14px;
+      pointer-events: none;
+    }
+
+    .morph-nav-pill {
+      pointer-events: auto;
+      max-width: 1180px;
+      margin: 0 auto;
+      min-height: 58px;
+      padding: 6px 8px 6px 16px;
+      border-radius: 9999px;
+      background-color: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.12), 0 2px 6px -1px rgba(15, 23, 42, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .morph-nav-wrap.is-scrolled {
+      padding-top: 8px;
+    }
+
+    .morph-nav-wrap.is-scrolled .morph-nav-pill {
+      max-width: 1060px;
+      min-height: 52px;
+      background-color: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 14px 36px -10px rgba(15, 23, 42, 0.16), 0 2px 8px -2px rgba(15, 23, 42, 0.06);
+    }
+
+    /* 1-Click Theme Cycler Button */
+    .theme-cycler-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    .theme-cycler-btn:hover {
+      border-color: var(--accent-primary);
+      background-color: #FFFFFF;
+      box-shadow: 0 4px 12px -2px rgba(var(--accent-primary-rgb), 0.18);
+    }
+    .theme-cycler-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Comet-Rim Primary Pill CTA (Ink Black Face + Colored Rim Orbit) */
+    .comet-cta {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      padding: 2px;
+      overflow: hidden;
+      background: var(--ink-btn-bg);
+      box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.28);
+    }
+    .comet-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px -6px rgba(var(--accent-primary-rgb), 0.35);
+    }
+    .comet-cta-orbit {
+      position: absolute;
+      inset: -130%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 210deg,
+        var(--accent-primary) 280deg,
+        var(--accent-secondary) 335deg,
+        transparent 360deg
+      );
+      animation: cometSpin 3.2s linear infinite;
+    }
+    .comet-cta-face {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-radius: 9999px;
+      background-color: var(--ink-btn-bg);
+      color: #FFFFFF;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    @keyframes cometSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Hand-Drawn SVG Accent Stroke */
+    .stroke-accent-path {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: drawStroke 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+    }
+    @keyframes drawStroke {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Hero Stage & Crisp White Orbital Module Cards */
+    .hero-orbit-stage {
+      position: relative;
+      background-image:
+        radial-gradient(circle at 50% 38%, rgba(var(--accent-primary-rgb), 0.06) 0%, rgba(var(--accent-secondary-rgb), 0.04) 35%, transparent 72%),
+        radial-gradient(rgba(15, 23, 42, 0.07) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px;
+    }
+
+    .orbit-card {
+      position: absolute;
+      width: 194px;
+      border-radius: 18px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 14px 32px -10px rgba(15, 23, 42, 0.12), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      padding: 10px;
+      transform: rotate(var(--rot, 0deg));
+      animation: orbitFloat var(--dur, 6s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+    .orbit-card:hover {
+      z-index: 25;
+      transform: rotate(0deg) translateY(-6px) scale(1.04);
+      border-color: var(--accent-primary);
+      box-shadow: 0 20px 38px -10px rgba(15, 23, 42, 0.18), 0 0 0 3px rgba(var(--accent-primary-rgb), 0.12);
+    }
+    @keyframes orbitFloat {
+      0% { transform: rotate(var(--rot, 0deg)) translateY(0px); }
+      100% { transform: rotate(calc(var(--rot, 0deg) + 1.3deg)) translateY(-8px); }
+    }
+
+    /* Draggable Pastel Sticky Notes Board (Fastwork-Inspired Tactile Cards) */
+    .pain-canvas-board {
+      position: relative;
+      min-height: 520px;
+      border-radius: 28px;
+      background-color: #FFFFFF;
+      background-image:
+        radial-gradient(rgba(15, 23, 42, 0.09) 1px, transparent 1px);
+      background-size: 22px 22px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 18px 40px -15px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .sticky-note {
+      position: absolute;
+      width: 218px;
+      min-height: 158px;
+      padding: 16px 16px 14px;
+      border-radius: 18px;
+      color: #14171F;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      transform: rotate(var(--note-rot, 0deg));
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.14), 0 2px 4px rgba(15, 23, 42, 0.05);
+    }
+    .sticky-note:active,
+    .sticky-note.is-dragging {
+      cursor: grabbing;
+      z-index: 40 !important;
+      transform: rotate(0deg) scale(1.05);
+      box-shadow: 0 22px 42px -10px rgba(15, 23, 42, 0.24);
+    }
+
+    /* Range Slider Styling for Light Editorial Surface */
+    input[type="range"].sys-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: #E2E8F0;
+      outline: none;
+    }
+    input[type="range"].sys-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--ink-btn-bg);
+      border: 3px solid #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
+    }
+    input[type="range"].sys-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--ink-btn-bg);
+      border: 3px solid #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
+    }
+
+    /* Live Toast Notification on Theme Switch */
+    .theme-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      border-radius: 18px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 18px 36px -8px rgba(15, 23, 42, 0.18);
+      padding: 12px 16px;
+      transform: translateY(14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .theme-toast.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .comet-cta-orbit,
+      .orbit-card,
+      .stroke-accent-path {
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+    }
+  </style>
 </head>
+<body class="antialiased">
 
-<body>
-<div class="ambient-canvas"></div>
-
-<div class="dock-container">
-  <!-- เมนูนี้ถูกทำเป็น "มาตรฐานกลาง" สำหรับก๊อปปี้ไปวางทุกหน้า -->
-  <nav class="glass-dock">
-      <a href="/" class="nav-brand-logo" aria-label="Home">
-        <img src="/media/apple-touch-icon.png" alt="BugTraderYai Logo" width="32" height="32">
+  <!-- =====================================================================
+       1. FLOATING MORPHING PILL HEADER + 1-CLICK 4-THEME SWITCHER
+       ===================================================================== -->
+  <header id="morphHeader" class="morph-nav-wrap" aria-label="เมนูหลัก">
+    <div class="morph-nav-pill">
+      <!-- Geometric Logo Mark + Brand Wordmark -->
+      <a href="#overview" class="flex items-center gap-2.5 shrink-0 focus:outline-none" aria-label="Bug Trader Yai หน้าแรก">
+        <span class="w-8 h-8 rounded-full t-ink-btn flex items-center justify-center shadow-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="4" stroke="#FFFFFF" />
+            <path d="M7 15l3.5-4 3 2.5L17 8" style="stroke: #FBBF24;" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="17" cy="8" r="1.6" fill="#38BDF8" />
+          </svg>
+        </span>
+        <span class="font-display font-bold tracking-wider text-xs sm:text-sm t-text">
+          BUG TRADER <span class="t-primary">YAI</span>
+        </span>
       </a>
-      <a href="/" class="dock-link active">หน้าแรก</a>
-      <a href="/intelligence-hub.html" class="dock-link" style="color: var(--accent-orange); font-weight: 700;">🔥 500 คำถาม</a>
-      <a href="/porthub.html" class="dock-link">Porthub</a>
-      <a href="/manual.html" class="dock-link">คู่มือการใช้งาน</a>
-      <a href="/partners.html" class="dock-link">Partners</a>
-      <a href="/ea-system-philosophy.html" class="dock-link">ปรัชญา</a>
-      <a href="/systems.html" class="dock-link">Systems</a>
-      <a href="/why-most-ea-users-fail.html" class="dock-link">ทำไมถึงเจ๊ง</a>
-      <a href="/money-management.html" class="dock-link">M M</a>
-      <a href="/anti-ea-faq.html" class="dock-link">FAQ</a>
-      <a href="/about.html" class="dock-link">รู้จักเรา</a>
-  </nav>
-</div>
 
-<main class="main-container">
-  <section class="hero-wrapper">
-    <div class="pill-badge">Systematic Risk Architecture</div>
-    <h1 class="hero-title">EA ไม่ได้อันตราย<span>.</span></h1>
-    <h2 class="hero-subtitle">คนที่ใช้ EA โดยไม่เข้าใจต่างหากที่อันตราย — เปลี่ยนการเทรดแบบเสี่ยงโชค สู่คณิตศาสตร์ความปลอดภัย</h2>
-    <div class="hero-actions">
-      <a href="/intelligence-hub.html" class="btn-capsule btn-primary">สำรวจคลังความรู้ 500 ข้อ &rarr;</a>
-      <a href="https://www.myfxbook.com" target="_blank" class="btn-capsule btn-secondary">ตรวจสอบสถิติพอร์ตจริง 📊</a>
-    </div>
-  </section>
+      <!-- 4 Main Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium" aria-label="ส่วนหลักของหน้า">
+        <a href="#overview" class="px-3.5 py-1.5 rounded-full t-text font-semibold hover:opacity-75">ภาพรวมระบบ</a>
+        <a href="#learning-path" class="px-3.5 py-1.5 rounded-full t-muted hover:t-text">เส้นทางเรียนรู้</a>
+        <a href="#ea-mechanics" class="px-3.5 py-1.5 rounded-full t-muted hover:t-text">เจาะลึกระบบ EA</a>
+        <a href="#risk-calculator" class="px-3.5 py-1.5 rounded-full t-muted hover:t-text">คำนวณความเสี่ยง</a>
+      </nav>
 
-  <div class="bento-grid">
-    <div class="bento-card col-8">
-      <span class="card-label">Enterprise Hub</span>
-      <h3 class="card-title">วิเคราะห์ระบบเทรดผ่านตรรกะ AI เชิงสถิติ</h3>
-      <p class="card-desc">
-        ก้าวข้ามการใช้สัญชาตญาณหรือภาพแคปกำไรรายวัน สู่การชำแหละโครงสร้างอัลกอริทึมผ่าน <span class="tooltip">Logic AI<span class="tooltiptext">อัลกอริทึมที่คำนวณจากสถิติและบริบทตลาดจริง ไม่มีการใช้อารมณ์หรือสัญชาตญาณ</span></span> พร้อมฐานข้อมูลสถิติเจาะลึกมิติความเสี่ยงกว่า 500 ข้อ
-      </p>
-      
-      <div class="metric-grid">
-        <div class="metric-box">
-          <div class="metric-val">500<span>+</span></div>
-          <div class="metric-lbl">คำถามวิเคราะห์ความเสี่ยง</div>
-        </div>
-        <div class="metric-box">
-          <div class="metric-val">5<span>ปี</span></div>
-          <div class="metric-lbl">ข้อมูล Backtest สภาวะวิกฤต</div>
-        </div>
-      </div>
-    </div>
+      <!-- 1-Click 4-Theme Switcher + Primary CTA + Mobile Toggle -->
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="themeCycleBtn"
+          onclick="cycleNextTheme()"
+          aria-label="กดเพื่อเปลี่ยนธีมสีขาวดำ (มี 4 แบบ)"
+          title="คลิก 1 ครั้งเพื่อเปลี่ยนธีมสีถัดไป (1 → 2 → 3 → 4)"
+          class="theme-cycler-btn text-xs font-display font-semibold"
+        >
+          <span class="inline-flex items-center -space-x-1 shrink-0" aria-hidden="true">
+            <span id="swatchPrimaryDot" class="w-3.5 h-3.5 rounded-full border border-white shadow-xs" style="background-color: #1D4ED8;"></span>
+            <span id="swatchSecondaryDot" class="w-3.5 h-3.5 rounded-full border border-white shadow-xs" style="background-color: #B45309;"></span>
+          </span>
+          <span id="themeCycleLabel" class="truncate max-w-[135px] sm:max-w-[210px]">
+            ธีม 1/4: Ivory Ink &amp; Cobalt
+          </span>
+          <svg class="w-3.5 h-3.5 t-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M21 3v5h-5M3 21v-5h5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
 
-    <div class="bento-card col-4" style="background: rgba(255,255,255,0.9);">
-      <span class="card-label">Forensic Proof</span>
-      <h3 class="card-title">สถิติไม่ใช่ภาพแคป</h3>
-      <p class="card-desc">
-        ผลลัพธ์ระยะสั้นไม่สามารถพิสูจน์ความอยู่รอด ข้อมูลทุกอย่างต้องผ่านการ Forward Test และตรวจสอบย้อนหลังได้จริงผ่าน Myfxbook
-      </p>
-      <div style="margin-top: 32px;">
-        <a href="https://www.myfxbook.com" target="_blank" style="color: var(--accent-orange); font-weight: 800; text-decoration: none; font-size: 0.95rem;">
-          เปิดดูประวัติ Myfxbook &rarr;
+        <!-- Primary Ink-Black CTA with Colored Comet Rim -->
+        <a href="#learning-path" class="comet-cta hidden sm:inline-flex">
+          <span class="comet-cta-orbit" aria-hidden="true"></span>
+          <span class="comet-cta-face px-4 py-1.5 text-xs">
+            <span>เริ่มศึกษาจากศูนย์</span>
+            <span>→</span>
+          </span>
         </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+          type="button"
+          id="mobileNavBtn"
+          aria-expanded="false"
+          aria-controls="mobileNavDrawer"
+          aria-label="เปิดเมนูนำทาง"
+          class="lg:hidden w-9 h-9 rounded-full t-surface-2 border t-border flex items-center justify-center t-text"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+        </button>
       </div>
     </div>
 
-    <div class="bento-card col-12">
-      <span class="card-label">System Architecture</span>
-      <h3 class="card-title">หัวใจของระบบ &amp; การคุมความเสียหาย</h3>
-      <p class="card-desc">
-        คณิตศาสตร์ความปลอดภัยที่ถูกออกแบบมาเพื่อรับมือกับเวลาที่ตลาดไร้เหตุผล
-      </p>
-
-      <div class="accordion-list">
-        <div class="accordion-item">
-          <div class="accordion-header" onclick="toggleAccordion(this)">
-            <span>01. Core Strategy &amp; Logic การทำงาน</span>
-            <div class="accordion-icon">+</div>
-          </div>
-          <div class="accordion-content">
-            <p>ผสานกลยุทธ์เชิงสถิติ (Quantitative Statistical Model) เน้นการเก็บรอบตามความน่าจะเป็น ตัดอารมณ์ความกลัวและความโลภออกไป ไม่มีการเบิ้ลล็อตแบบ Martingale ไร้ขอบเขต</p>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <div class="accordion-header" onclick="toggleAccordion(this)">
-            <span>02. สภาวะที่ระบบเสียเปรียบ &amp; เพดาน Max Drawdown</span>
-            <div class="accordion-icon">+</div>
-          </div>
-          <div class="accordion-content">
-            <p>ไม่มีระบบใดชนะตลาดได้ทุกสภาวะ ระบบจะเสียเปรียบเมื่อเจอเทรนด์ทิศทางเดียวรุนแรงไร้การย่อตัว เราจึงกำหนดเพดาน <strong>Hard Cut Max Drawdown</strong> ชัดเจนเพื่อตัดความเสียหายทันที</p>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <div class="accordion-header" onclick="toggleAccordion(this)">
-            <span>03. ทำไมเราไม่โชว์ผลกำไรสูง ๆ?</span>
-            <div class="accordion-icon">+</div>
-          </div>
-          <div class="accordion-content">
-            <p>เพราะกำไรในอดีตไม่ใช่เครื่องการันตีอนาคต การทำความเข้าใจเรื่อง "ความเสี่ยง" (Risk) และ "ตรรกะ" (Logic) คือวิถีเดียวที่จะรักษาเงินต้นไว้ได้จริงในระยะยาว</p>
-          </div>
-        </div>
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileNavDrawer" class="hidden lg:hidden pointer-events-auto max-w-md mx-auto mt-2 rounded-2xl bg-white border t-border p-3 shadow-xl">
+      <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+        <a href="#overview" class="mobile-nav-link px-3 py-2.5 rounded-xl t-surface-2 t-text">01. ภาพรวมระบบ</a>
+        <a href="#learning-path" class="mobile-nav-link px-3 py-2.5 rounded-xl t-surface-2 t-text">02. เส้นทางเรียนรู้</a>
+        <a href="#ea-mechanics" class="mobile-nav-link px-3 py-2.5 rounded-xl t-surface-2 t-text">03. เจาะลึกระบบ EA</a>
+        <a href="#risk-calculator" class="mobile-nav-link px-3 py-2.5 rounded-xl t-surface-2 t-text">04. คำนวณความเสี่ยง</a>
       </div>
     </div>
+  </header>
 
-    <div class="col-12">
-      <div class="anti-greed-card">
-        <div class="anti-greed-badge">⚠️ Extreme Transparency</div>
-        <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 12px; color: var(--color-charcoal);">ตัวกรองความจริงใจ (The Anti-Greed Filter)</h3>
-        <p style="color: var(--color-body); font-size: 1rem; max-width: 680px; margin: 0 auto; line-height: 1.7; font-weight: 500;">
-          หากเป้าหมายของคุณคือการหากำไร 100% ภายใน 3 วัน หรือมองหาระบบที่ไม่เคยขาดทุน <strong>โปรดปิดหน้านี้ทิ้งได้เลยครับ</strong> ที่นี่เราคุยเฉพาะ <em>"คณิตศาสตร์ความเสี่ยง"</em> และ <em>"วินัยการรักษาเงินต้นเพื่อผลตอบแทนระยะยาว"</em> เท่านั้น
-        </p>
-      </div>
-    </div>
-
-    <div class="bento-card col-12">
-      <span class="card-label">Next Chapters</span>
-      <h3 class="card-title">บทวิเคราะห์สำคัญถัดไป</h3>
-      <div class="quick-links">
-        <a href="/why-most-ea-users-fail.html" class="quick-card">
-          <span>➜ เจาะลึก: ทำไมคนส่วนใหญ่ถึงใช้ EA แล้วเจ๊ง</span>
-          <span>&rarr;</span>
-        </a>
-        <a href="/ea-system-overview.html" class="quick-card">
-          <span>➜ ภาพรวมระบบ &amp; วิศวกรรมความเสี่ยง</span>
-          <span>&rarr;</span>
-        </a>
+  <!-- Live Toast Indicator on Theme Switch -->
+  <div id="themeToast" class="theme-toast" role="status" aria-live="polite">
+    <div class="flex items-center gap-3">
+      <span class="inline-flex items-center -space-x-1 shrink-0">
+        <span id="toastPrimaryDot" class="w-4 h-4 rounded-full border border-white"></span>
+        <span id="toastSecondaryDot" class="w-4 h-4 rounded-full border border-white"></span>
+      </span>
+      <div class="text-xs">
+        <p id="toastThemeTitle" class="font-display font-bold t-text">ธีม 1/4: Ivory Ink &amp; Cobalt Gold</p>
+        <p id="toastThemeHex" class="font-mono text-[11px] t-muted">Canvas #FAF9F6 • Ink #14171F • Accent #1D4ED8</p>
       </div>
     </div>
   </div>
 
-  <footer>
-    <div class="footer-brand">BUGTRADERYAI</div>
-    <p>© 2026 BUGTRADERYAI — SYSTEMATIC RISK ARCHITECTURE. ALL RIGHTS RESERVED.</p>
+  <main>
+    <!-- =====================================================================
+         2. EDITORIAL LIGHT HERO STAGE WITH 8 FLOATING ORBITAL MODULE CARDS
+         ===================================================================== -->
+    <section id="overview" class="hero-orbit-stage relative pt-28 pb-16 lg:pt-36 lg:pb-24 border-b t-border overflow-hidden">
+      <!-- Desktop 8 Floating Orbital System Cards -->
+      <div class="hidden xl:block pointer-events-none max-w-[1440px] mx-auto absolute inset-0" aria-label="โมดูลระบบเทรดอัตโนมัติ">
+        <!-- 1. Left Top -->
+        <article class="orbit-card pointer-events-auto" style="left: 2.5%; top: 15%; --rot: -3.2deg; --dur: 5.8s; --delay: 0s;">
+          <div class="aspect-[16/10] rounded-xl t-surface-2 border t-border overflow-hidden mb-2">
+            <img src="./media/dashboardeaauto.webp" alt="Dashboard Auto" class="w-full h-full object-cover" loading="lazy" onerror="applyLightAssetFallback(this, 'DASHBOARD AUTO', '#DBEAFE', '#1D4ED8')" />
+          </div>
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-display font-bold t-text truncate">Dashboard Auto</span>
+            <span class="px-1.5 py-0.5 rounded-md bg-blue-50 text-blue-700 font-mono text-[9px] font-bold">CORE</span>
+          </div>
+          <p class="text-[11px] t-muted mt-0.5 truncate">แผงควบคุมสถานะพอร์ตสด</p>
+        </article>
+
+        <!-- 2. Left Upper-Mid -->
+        <article class="orbit-card pointer-events-auto" style="left: 11.5%; top: 37%; --rot: 2.6deg; --dur: 6.4s; --delay: 0.4s;">
+          <div class="aspect-[16/10] rounded-xl t-surface-2 border t-border overflow-hidden mb-2">
+            <img src="./media/zonerecovery.webp" alt="Zone Recovery" class="w-full h-full object-cover" loading="lazy" onerror="applyLightAssetFallback(this, 'ZONE RECOVERY', '#FEF3C7', '#B45309')" />
+          </div>
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-display font-bold t-text truncate">Zone Recovery</span>
+            <span class="px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-700 font-mono text-[9px] font-bold">MATH</span>
+          </div>
+          <p class="text-[11px] t-muted mt-0.5 truncate">กรอบแก้ไม้เชิงคณิตศาสตร์</p>
+        </article>
+
+        <!-- 3. Left Lower-Mid -->
+        <article class="orbit-card pointer-events-auto" style="left: 2.2%; top: 58%; --rot: -2.4deg; --dur: 6.1s; --delay: 0.8s;">
+          <div class="aspect-[16/10] rounded-xl t-surface-2 border t-border overflow-hidden mb-2">
+            <img src="./media/grid.webp" alt="ATR & Grid Step" class="w-full h-full object-cover" loading="lazy" onerror="applyLightAssetFallback(this, 'ATR & GRID STEP', '#D1FAE5', '#059669')" />
+          </div>
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-display font-bold t-text truncate">ATR &amp; Grid Step</span>
+            <span class="px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-mono text-[9px] font-bold">STEP</span>
+          </div>
+          <p class="text-[11px] t-muted mt-0.5 truncate">ระยะห่างไม้ตามความผันผวน</p>
+        </article>
+
+        <!-- 4. Left Bottom -->
+        <article class="orbit-card pointer-events-auto" style="left: 12%; top: 77%; --rot: 3deg; --dur: 6.8s; --delay: 0.2s;">
+          <div class="aspect-[16/10] rounded-xl t-surface-2 border t-border overflow-hidden mb-2">
+            <img src="./media/spreadfilter.webp" alt="Spread Filter" class="w-full h-full object-cover" loading="lazy" onerror="applyLightAssetFallback(this, 'SPREAD FILTER', '#FCE7F3', '#BE185D')" />
+          </div>
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-display font-bold t-text truncate">Spread Filter</span>
+            <span class="px-1.5 py-0.5 rounded-md bg-pink-50 text-pink-700 font-mono text-[9px] font-bold">GUARD</span>
+          </div>
+          <p class="text-[11px] t-muted mt-0.5 truncate">ระงับคำสั่งเมื่อสเปรดถ่าง</p>
+        </article>
+
+        <!-- 5. Right Top -->
+        <article class="orbit-card pointer-events-auto" style="right: 2.5%; top: 15%; --rot: 3.2deg; --dur: 6.2s; --delay: 0.3s;">
+          <div class="aspect-[16/10] rounded-xl t-surface-2 border t-border overflow-hidden mb-2">
+            <img src="./media/trailingstop.webp" alt="Trailing & TP Avg" class="w-full h-full object-cover" loading="lazy" onerror="applyLightAssetFallback(this, 'TRAILING & TP AVG', '#EDE9FE', '#6D28D9')" />
+          </div>
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-display font-bold t-text truncate">Trailing &amp; TP Avg</span>
+            <span class="px-1.5 py-0.5 rounded-md bg-violet-50 text-violet-700 font-mono text-[9px] font-bold">EXIT</span>
+          </div>
+          <p class="text-[11px] t-muted mt-0.5 truncate">เลื่อนจุดล็อกกำไรอัตโนมัติ</p>
+        </article>
+
+        <!-- 6. Right Upper-Mid -->
+        <article class="orbit-card pointer-events-auto" style="right: 11.5%; top: 37%; --rot: -2.8deg; --dur: 5.7s; --delay: 0.6s;">
+          <div class="aspect-[16/10] rounded-xl t-surface-2 border t-border overflow-hidden mb-2">
+            <img src="./media/pendingstopout.webp" alt="Pending Stop Out" class="w-full h-full object-cover" loading="lazy" onerror="applyLightAssetFallback(this, 'PENDING STOP OUT', '#FFEDD5', '#C2410C')" />
+          </div>
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-display font-bold t-text truncate">Pending Stop Out</span>
+            <span class="px-1.5 py-0.5 rounded-md bg-orange-50 text-orange-700 font-mono text-[9px] font-bold">CAP</span>
+          </div>
+          <p class="text-[11px] t-muted mt-0.5 truncate">เพดานหยุดความเสียหาย</p>
+        </article>
+
+        <!-- 7. Right Lower-Mid -->
+        <article class="orbit-card pointer-events-auto" style="right: 2.2%; top: 58%; --rot: 2.5deg; --dur: 6.5s; --delay: 0.9s;">
+          <div class="aspect-[16/10] rounded-xl t-surface-2 border t-border overflow-hidden mb-2">
+            <img src="./media/antimartingale.webp" alt="Anti-Martingale" class="w-full h-full object-cover" loading="lazy" onerror="applyLightAssetFallback(this, 'ANTI-MARTINGALE', '#CCFBF1', '#0F766E')" />
+          </div>
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-display font-bold t-text truncate">Anti-Martingale</span>
+            <span class="px-1.5 py-0.5 rounded-md bg-teal-50 text-teal-700 font-mono text-[9px] font-bold">SCALE</span>
+          </div>
+          <p class="text-[11px] t-muted mt-0.5 truncate">ขยาย Lot ตามรอบชนะ</p>
+        </article>
+
+        <!-- 8. Right Bottom -->
+        <article class="orbit-card pointer-events-auto" style="right: 12%; top: 77%; --rot: -3deg; --dur: 6.0s; --delay: 0.5s;">
+          <div class="aspect-[16/10] rounded-xl t-surface-2 border t-border overflow-hidden mb-2">
+            <img src="./media/daytime.webp" alt="Timeframe & News" class="w-full h-full object-cover" loading="lazy" onerror="applyLightAssetFallback(this, 'TIMEFRAME & NEWS', '#E0E7FF', '#4338CA')" />
+          </div>
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-display font-bold t-text truncate">Timeframe &amp; News</span>
+            <span class="px-1.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-mono text-[9px] font-bold">TIME</span>
+          </div>
+          <p class="text-[11px] t-muted mt-0.5 truncate">จำกัดช่วงเวลาเทรดอัตโนมัติ</p>
+        </article>
+      </div>
+
+      <!-- Centered Crisp Black & White Editorial Hero Copy -->
+      <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border t-border shadow-xs text-xs font-mono tracking-wider uppercase mb-6 t-text">
+          <span class="w-2 h-2 rounded-full animate-pulse" style="background-color: var(--accent-primary);"></span>
+          SYSTEMATIC RISK ARCHITECTURE • READ &amp; EXPERIENCE
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-bold t-text leading-[1.22] tracking-tight">
+          เข้าใจกลไก<span class="relative inline-block px-2.5 mx-1 t-primary">
+            <span>ระบบ</span>
+            <svg
+              class="absolute -inset-x-2 -inset-y-1.5 w-[calc(100%+16px)] h-[calc(100%+12px)] pointer-events-none overflow-visible"
+              viewBox="0 0 180 76"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                class="stroke-accent-path"
+                pathLength="1"
+                d="M16 56C44 68 136 69 164 52C182 41 174 16 142 10C102 3 34 6 14 24C-2 38 14 62 56 66C98 70 152 63 172 54"
+                style="stroke: var(--accent-secondary);"
+                stroke-width="3.2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span><br class="hidden sm:inline" />
+          ก่อนปล่อย EA ทำงานแทนคุณ
+        </h1>
+
+        <p class="mt-6 text-base sm:text-xl t-muted leading-relaxed max-w-2xl mx-auto">
+          สรุปตรรกะการทำงานของระบบเทรดอัตโนมัติ คณิตศาสตร์ Money Management และสถิติพอร์ตจริงอย่างเป็นลำดับขั้น ไม่ขายฝัน ไม่การันตีกำไร
+        </p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a href="#learning-path" class="comet-cta w-full sm:w-auto">
+            <span class="comet-cta-orbit" aria-hidden="true"></span>
+            <span class="comet-cta-face w-full sm:w-auto justify-center px-7 py-3.5 text-sm sm:text-base">
+              <span>เริ่มอ่านจากบทที่ 1</span>
+              <span>↓</span>
+            </span>
+          </a>
+
+          <a
+            href="porthub.html"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white border t-border text-sm sm:text-base font-semibold t-text shadow-xs hover:border-gray-400"
+          >
+            <span>ดูสถิติพอร์ตจริง</span>
+            <span class="font-mono text-xs t-secondary">↗</span>
+          </a>
+        </div>
+
+        <!-- 4-Theme Quick Comparison Bar -->
+        <div class="mt-10 pt-6 border-t t-border max-w-2xl mx-auto flex flex-wrap items-center justify-center gap-2 text-xs">
+          <span class="t-muted font-medium">เลือกเทียบ 4 ธีมขาวดำ:</span>
+          <button type="button" onclick="applyTheme(1, true)" class="theme-chip px-3 py-1 rounded-full bg-white border t-border font-mono text-[11px]" data-chip="1">1. Ivory Cobalt</button>
+          <button type="button" onclick="applyTheme(2, true)" class="theme-chip px-3 py-1 rounded-full bg-white border t-border font-mono text-[11px]" data-chip="2">2. Paper Emerald</button>
+          <button type="button" onclick="applyTheme(3, true)" class="theme-chip px-3 py-1 rounded-full bg-white border t-border font-mono text-[11px]" data-chip="3">3. Alabaster Coral</button>
+          <button type="button" onclick="applyTheme(4, true)" class="theme-chip px-3 py-1 rounded-full bg-white border t-border font-mono text-[11px]" data-chip="4">4. Sand Teal</button>
+        </div>
+      </div>
+
+      <!-- Mobile/Tablet Horizontal Scroll Deck for 8 System Module Cards -->
+      <div class="xl:hidden mt-12 px-4 sm:px-6 max-w-5xl mx-auto">
+        <p class="text-center text-xs font-mono uppercase tracking-widest t-muted mb-4">
+          8 โมดูลหลักในสถาปัตยกรรมระบบ (เลื่อนดูซ้าย-ขวา)
+        </p>
+        <div class="flex gap-3.5 overflow-x-auto pb-3 snap-x snap-mandatory">
+          <div class="snap-start shrink-0 w-48 rounded-2xl bg-white border t-border p-2.5 shadow-sm">
+            <div class="aspect-[16/10] rounded-xl t-surface-2 overflow-hidden mb-2">
+              <img src="./media/dashboardeaauto.webp" alt="Dashboard Auto" class="w-full h-full object-cover" loading="lazy" onerror="applyLightAssetFallback(this, 'DASHBOARD AUTO', '#DBEAFE', '#1D4ED8')" />
+            </div>
+            <p class="text-xs font-display font-bold t-text">Dashboard Auto</p>
+            <p class="text-[11px] t-muted">แผงควบคุมสถานะพอร์ตสด</p>
+          </div>
+          <div class="snap-start shrink-0 w-48 rounded-2xl bg-white border t-border p-2.5 shadow-sm">
+            <div class="aspect-[16/10] rounded-xl t-surface-2 overflow-hidden mb-2">
+              <img src="./media/zonerecovery.webp" alt="Zone Recovery" class="w-full h-full object-cover" loading="lazy" onerror="applyLightAssetFallback(this, 'ZONE RECOVERY', '#FEF3C7', '#B45309')" />
+            </div>
+            <p class="text-xs font-display font-bold t-text">Zone Recovery</p>
+            <p class="text-[11px] t-muted">กรอบแก้ไม้เชิงคณิตศาสตร์</p>
+          </div>
+          <div class="snap-start shrink-0 w-48 rounded-2xl bg-white border t-border p-2.5 shadow-sm">
+            <div class="aspect-[16/10] rounded-xl t-surface-2 overflow-hidden mb-2">
+              <img src="./media/grid.webp" alt="ATR & Grid Step" class="w-full h-full object-cover" loading="lazy" onerror="applyLightAssetFallback(this, 'ATR & GRID STEP', '#D1FAE5', '#059669')" />
+            </div>
+            <p class="text-xs font-display font-bold t-text">ATR &amp; Grid Step</p>
+            <p class="text-[11px] t-muted">ระยะห่างไม้ตามความผันผวน</p>
+          </div>
+          <div class="snap-start shrink-0 w-48 rounded-2xl bg-white border t-border p-2.5 shadow-sm">
+            <div class="aspect-[16/10] rounded-xl t-surface-2 overflow-hidden mb-2">
+              <img src="./media/spreadfilter.webp" alt="Spread Filter" class="w-full h-full object-cover" loading="lazy" onerror="applyLightAssetFallback(this, 'SPREAD FILTER', '#FCE7F3', '#BE185D')" />
+            </div>
+            <p class="text-xs font-display font-bold t-text">Spread Filter</p>
+            <p class="text-[11px] t-muted">ระงับคำสั่งเมื่อสเปรดถ่าง</p>
+          </div>
+          <div class="snap-start shrink-0 w-48 rounded-2xl bg-white border t-border p-2.5 shadow-sm">
+            <div class="aspect-[16/10] rounded-xl t-surface-2 overflow-hidden mb-2">
+              <img src="./media/trailingstop.webp" alt="Trailing & TP Avg" class="w-full h-full object-cover" loading="lazy" onerror="applyLightAssetFallback(this, 'TRAILING & TP AVG', '#EDE9FE', '#6D28D9')" />
+            </div>
+            <p class="text-xs font-display font-bold t-text">Trailing &amp; TP Avg</p>
+            <p class="text-[11px] t-muted">เลื่อนจุดล็อกกำไรอัตโนมัติ</p>
+          </div>
+          <div class="snap-start shrink-0 w-48 rounded-2xl bg-white border t-border p-2.5 shadow-sm">
+            <div class="aspect-[16/10] rounded-xl t-surface-2 overflow-hidden mb-2">
+              <img src="./media/pendingstopout.webp" alt="Pending Stop Out" class="w-full h-full object-cover" loading="lazy" onerror="applyLightAssetFallback(this, 'PENDING STOP OUT', '#FFEDD5', '#C2410C')" />
+            </div>
+            <p class="text-xs font-display font-bold t-text">Pending Stop Out</p>
+            <p class="text-[11px] t-muted">เพดานหยุดความเสียหาย</p>
+          </div>
+          <div class="snap-start shrink-0 w-48 rounded-2xl bg-white border t-border p-2.5 shadow-sm">
+            <div class="aspect-[16/10] rounded-xl t-surface-2 overflow-hidden mb-2">
+              <img src="./media/antimartingale.webp" alt="Anti-Martingale" class="w-full h-full object-cover" loading="lazy" onerror="applyLightAssetFallback(this, 'ANTI-MARTINGALE', '#CCFBF1', '#0F766E')" />
+            </div>
+            <p class="text-xs font-display font-bold t-text">Anti-Martingale</p>
+            <p class="text-[11px] t-muted">ขยาย Lot ตามรอบชนะ</p>
+          </div>
+          <div class="snap-start shrink-0 w-48 rounded-2xl bg-white border t-border p-2.5 shadow-sm">
+            <div class="aspect-[16/10] rounded-xl t-surface-2 overflow-hidden mb-2">
+              <img src="./media/daytime.webp" alt="Timeframe & News" class="w-full h-full object-cover" loading="lazy" onerror="applyLightAssetFallback(this, 'TIMEFRAME & NEWS', '#E0E7FF', '#4338CA')" />
+            </div>
+            <p class="text-xs font-display font-bold t-text">Timeframe &amp; News</p>
+            <p class="text-[11px] t-muted">จำกัดช่วงเวลาเทรดอัตโนมัติ</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. SECTION 1: 6-STEP GUIDED LEARNING PATH (เส้นทางเรียนรู้ตามลำดับ)
+         ===================================================================== -->
+    <section id="learning-path" class="py-20 sm:py-28 border-b t-border">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <span class="inline-block px-3 py-1 rounded-full t-badge-primary text-xs font-mono uppercase tracking-wider">
+            GUIDED READING ROADMAP • STEP 01 → 06
+          </span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold t-text mt-3 leading-tight">
+            เส้นทางเรียนรู้ 6 ขั้นตอน — อ่านตามลำดับไม่หลงทาง
+          </h2>
+          <p class="text-sm sm:text-base t-muted mt-3 leading-relaxed">
+            จัดระเบียบทุกหน้าในเว็บไซต์ให้เรียงลำดับจากพื้นฐานความเสี่ยงไปสู่คู่มือพารามิเตอร์และสถิติพอร์ตจริง คลิกเลือกทีละบทด้านล่าง
+          </p>
+        </div>
+
+        <!-- 6 Step Selector Tabs -->
+        <div role="tablist" aria-label="เลือกบทเรียนตามลำดับ 01 ถึง 06" class="flex gap-2 overflow-x-auto pb-3 mb-6">
+          <button type="button" role="tab" aria-selected="true" data-step-tab="0" onclick="selectLearningStep(0)" class="step-tab-btn shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-display font-semibold">
+            01 ทำไมคนส่วนใหญ่ถึงพัง
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-step-tab="1" onclick="selectLearningStep(1)" class="step-tab-btn shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-display font-semibold">
+            02 ปรัชญาและภาพรวมระบบ
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-step-tab="2" onclick="selectLearningStep(2)" class="step-tab-btn shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-display font-semibold">
+            03 คู่มือและตรรกะ 500 ข้อ
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-step-tab="3" onclick="selectLearningStep(3)" class="step-tab-btn shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-display font-semibold">
+            04 คณิตศาสตร์ Money Management
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-step-tab="4" onclick="selectLearningStep(4)" class="step-tab-btn shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-display font-semibold">
+            05 พิสูจน์สถิติพอร์ตจริง
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-step-tab="5" onclick="selectLearningStep(5)" class="step-tab-btn shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-display font-semibold">
+            06 กติกาพาร์ทเนอร์และข้อควรระวัง
+          </button>
+        </div>
+
+        <!-- Step Content Stage -->
+        <div id="learningStepStage" class="rounded-3xl bg-white border t-border p-6 sm:p-8 lg:p-10 shadow-lg">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. SECTION 2: DRAGGABLE PASTEL STICKY NOTES (กระดานกับดักที่คนใช้ EA มักเจอ)
+         ===================================================================== -->
+    <section id="ea-mechanics" class="py-20 sm:py-28 border-b t-border">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="inline-block px-3 py-1 rounded-full t-badge-secondary text-xs font-mono uppercase tracking-wider">
+            COMMON EA PITFALLS • INTERACTIVE BOARD
+          </span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold t-text mt-3">
+            กระดานกับดักที่คนใช้ EA มักเจอ
+          </h2>
+          <p class="text-sm sm:text-base t-muted mt-3">
+            ลองลากขยับการ์ดโน้ตพาสเทลแต่ละใบเพื่อสำรวจข้อผิดพลาดยอดนิยมที่ทำให้พอร์ตเสียหายเมื่อขาดระบบควบคุมความเสี่ยง
+          </p>
+        </div>
+
+        <div id="painBoard" class="pain-canvas-board" aria-label="กระดานกับดักที่คนใช้ EA มักเจอ">
+          <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-6 text-center opacity-35">
+            <span class="px-3 py-1 rounded-full t-surface-2 border t-border text-[11px] font-mono mb-2 t-text">
+              DRAG &amp; ORGANIZE NOTES
+            </span>
+            <p class="font-display text-xl sm:text-2xl font-bold t-text">
+              กับดักทางความคิดและพฤติกรรมที่ทำลายพอร์ต
+            </p>
+          </div>
+
+          <!-- 8 Pastel Sticky Notes (High-Contrast Black Ink Typography) -->
+          <div class="sticky-note" style="background-color: #FEF3C7; left: 3%; top: 7%; --note-rot: -3.2deg; z-index: 2;">
+            <span class="text-[10px] font-mono font-bold uppercase text-amber-800 block mb-1.5">TRAP #01</span>
+            <p class="text-sm font-bold leading-snug text-gray-900">ปรับ Lot ใหญ่หวังรวยเร็ว โดยไม่คำนวณระยะทนลาก</p>
+          </div>
+
+          <div class="sticky-note" style="background-color: #DBEAFE; left: 28%; top: 5%; --note-rot: 2.5deg; z-index: 3;">
+            <span class="text-[10px] font-mono font-bold uppercase text-blue-800 block mb-1.5">TRAP #02</span>
+            <p class="text-sm font-bold leading-snug text-gray-900">ไม่ตั้ง Spread Filter ช่วงข่าวแรงจนออเดอร์คลาดเคลื่อน</p>
+          </div>
+
+          <div class="sticky-note" style="background-color: #D1FAE5; left: 53%; top: 8%; --note-rot: -2.2deg; z-index: 4;">
+            <span class="text-[10px] font-mono font-bold uppercase text-emerald-800 block mb-1.5">TRAP #03</span>
+            <p class="text-sm font-bold leading-snug text-gray-900">ดูแค่กำไรรายวัน (Balance) แต่ไม่ดู Max Drawdown (Equity)</p>
+          </div>
+
+          <div class="sticky-note" style="background-color: #FCE7F3; left: 75%; top: 6%; --note-rot: 3.4deg; z-index: 5;">
+            <span class="text-[10px] font-mono font-bold uppercase text-pink-800 block mb-1.5">TRAP #04</span>
+            <p class="text-sm font-bold leading-snug text-gray-900">เปิด EA ทิ้งไว้ 24 ชั่วโมงโดยไม่กำหนด Timeframe และช่วงเวลา</p>
+          </div>
+
+          <div class="sticky-note" style="background-color: #EDE9FE; left: 5%; top: 55%; --note-rot: 2.8deg; z-index: 6;">
+            <span class="text-[10px] font-mono font-bold uppercase text-violet-800 block mb-1.5">TRAP #05</span>
+            <p class="text-sm font-bold leading-snug text-gray-900">ไม่ตั้งเพดาน Pending Stop Out ปล่อยให้พอร์ตแบกความเสี่ยงไร้ขีดจำกัด</p>
+          </div>
+
+          <div class="sticky-note" style="background-color: #FFEDD5; left: 29%; top: 57%; --note-rot: -2.8deg; z-index: 7;">
+            <span class="text-[10px] font-mono font-bold uppercase text-orange-800 block mb-1.5">TRAP #06</span>
+            <p class="text-sm font-bold leading-snug text-gray-900">เชื่อกราฟ Backtest ที่ปรับแต่งค่าสวยเกินจริง (Curve Fitting)</p>
+          </div>
+
+          <div class="sticky-note" style="background-color: #E0E7FF; left: 53%; top: 54%; --note-rot: 2deg; z-index: 8;">
+            <span class="text-[10px] font-mono font-bold uppercase text-indigo-800 block mb-1.5">TRAP #07</span>
+            <p class="text-sm font-bold leading-snug text-gray-900">แทรกแซงปิดมือมั่วระหว่างที่ระบบกำลังคำนวณ Zone Recovery</p>
+          </div>
+
+          <div class="sticky-note" style="background-color: #CCFBF1; left: 74%; top: 56%; --note-rot: -2.6deg; z-index: 9;">
+            <span class="text-[10px] font-mono font-bold uppercase text-teal-800 block mb-1.5">TRAP #08</span>
+            <p class="text-sm font-bold leading-snug text-gray-900">เลือกโบรกเกอร์และ IB โดยไม่ดูเงื่อนไข Spread และความเสถียรเซิร์ฟเวอร์</p>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs t-muted">
+          <span>*ใช้เมาส์หรือนิ้วสัมผัสลากจัดเรียงการ์ดพาสเทลได้อิสระ</span>
+          <button type="button" onclick="resetStickyNotes()" class="t-primary font-semibold hover:underline underline-offset-4">
+            รีเซ็ตตำแหน่งการ์ด ↺
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. SECTION 3: NO-HYPE COMPARISON & LIVE RISK/DRAWDOWN SIMULATOR
+         ===================================================================== -->
+    <section id="risk-calculator" class="py-20 sm:py-28 border-b t-border">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-12">
+        <div class="text-center max-w-3xl mx-auto">
+          <span class="inline-block px-3 py-1 rounded-full t-badge-primary text-xs font-mono uppercase tracking-wider">
+            NO-HYPE ENGINEERING VS HYPE MARKETING
+          </span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold t-text mt-3">
+            เปรียบเทียบแนวคิด &amp; เครื่องมือจำลอง Drawdown จริง
+          </h2>
+        </div>
+
+        <!-- Side-by-Side Comparison Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Left: Hype Marketing -->
+          <div class="rounded-3xl bg-white border t-border p-6 sm:p-8 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-mono font-semibold">
+                HYPE MARKETING • ขายฝัน
+              </span>
+              <span class="font-mono text-xs t-muted">HIGH RISK</span>
+            </div>
+            <h3 class="font-display text-xl font-bold t-text">เน้นโชว์กำไรรายวัน ปิดบังความเสี่ยง</h3>
+            <ul class="space-y-2.5 text-sm t-muted">
+              <li class="flex items-start gap-2.5">
+                <span class="text-rose-600 font-bold">✕</span>
+                <span>โฆษณาผลตอบแทนสูงเกินจริงโดยไม่พูดถึงระยะ Drawdown</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-rose-600 font-bold">✕</span>
+                <span>แจกไฟล์ตั้งค่าแบบสำเร็จรูปโดยไม่อธิบายตรรกะการทำงาน</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-rose-600 font-bold">✕</span>
+                <span>เร่ง Lot ใหญ่เกินขนาดเงินทุน ทำให้พอร์ตเปราะบางเมื่อเจอข่าวแรง</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right: Risk-First System Engineering -->
+          <div class="rounded-3xl bg-white border-2 p-6 sm:p-8 space-y-4 shadow-md" style="border-color: var(--ink-btn-bg);">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full t-ink-btn text-xs font-mono font-semibold">
+                SYSTEM ENGINEERING • วิศวกรรมระบบ
+              </span>
+              <span class="font-mono text-xs t-primary font-bold">RISK-FIRST</span>
+            </div>
+            <h3 class="font-display text-xl font-bold t-text">คำนวณระยะทนลากก่อนกำหนดเป้าหมายกำไร</h3>
+            <ul class="space-y-2.5 text-sm t-text">
+              <li class="flex items-start gap-2.5">
+                <span class="t-primary font-bold">✓</span>
+                <span>วัดความทนทานของพอร์ตจากระยะสวิงจริงของราคา (Points)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="t-primary font-bold">✓</span>
+                <span>เปิดเผยกลไกทุกโมดูล (Grid, Zone Recovery, Spread Filter)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="t-primary font-bold">✓</span>
+                <span>กำหนดเพดานความเสี่ยง (Pending Stop Out) ชัดเจนตั้งแต่วันแรก</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Live Interactive Risk & Drawdown Calculator -->
+        <div class="rounded-3xl bg-white border t-border p-6 sm:p-8 lg:p-10 shadow-xl space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b t-border pb-5">
+            <div>
+              <span class="text-xs font-mono t-primary font-bold uppercase tracking-wider">LIVE DRAWDOWN &amp; SURVIVAL SIMULATOR</span>
+              <h3 class="font-display text-xl sm:text-2xl font-bold t-text mt-1">
+                เครื่องมือจำลองความเสี่ยงและ Drawdown
+              </h3>
+            </div>
+
+            <!-- Instrument Switch (XAUUSD / EURUSD) -->
+            <div class="inline-flex rounded-full t-surface-2 border t-border p-1 text-xs font-mono">
+              <button type="button" id="pairXauBtn" onclick="setCalcPair('XAUUSD')" class="px-4 py-1.5 rounded-full font-bold t-ink-btn">
+                XAUUSD
+              </button>
+              <button type="button" id="pairEurBtn" onclick="setCalcPair('EURUSD')" class="px-4 py-1.5 rounded-full font-bold t-muted">
+                EURUSD
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left Controls -->
+            <div class="lg:col-span-6 space-y-4">
+              <!-- 1. Capital (USD) -->
+              <div class="rounded-2xl t-surface-2 border t-border p-4 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="inCapitalNum" class="text-sm font-bold t-text">เงินทุน (Capital USD)</label>
+                  <div class="flex items-center gap-1 bg-white border t-border rounded-lg px-2.5 py-1">
+                    <span class="font-mono text-xs t-secondary font-bold">$</span>
+                    <input
+                      id="inCapitalNum"
+                      type="number"
+                      min="100"
+                      max="500000"
+                      step="100"
+                      value="3000"
+                      oninput="syncCalcInput('capital')"
+                      class="w-24 bg-transparent font-mono text-sm font-bold t-text text-right focus:outline-none"
+                    />
+                  </div>
+                </div>
+                <input id="inCapitalRange" type="range" min="100" max="50000" step="100" value="3000" oninput="syncCalcRange('capital')" class="sys-slider" />
+              </div>
+
+              <!-- 2. Stop Loss / Adverse Distance (Points) -->
+              <div class="rounded-2xl t-surface-2 border t-border p-4 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="inPointsNum" class="text-sm font-bold t-text">ระยะวิกฤต (Stop Loss / Adverse Points)</label>
+                  <div class="flex items-center gap-1 bg-white border t-border rounded-lg px-2.5 py-1">
+                    <input
+                      id="inPointsNum"
+                      type="number"
+                      min="100"
+                      max="30000"
+                      step="100"
+                      value="2500"
+                      oninput="syncCalcInput('points')"
+                      class="w-24 bg-transparent font-mono text-sm font-bold t-text text-right focus:outline-none"
+                    />
+                    <span class="font-mono text-xs t-muted">pts</span>
+                  </div>
+                </div>
+                <input id="inPointsRange" type="range" min="100" max="15000" step="100" value="2500" oninput="syncCalcRange('points')" class="sys-slider" />
+              </div>
+
+              <!-- 3. Start Lot Size -->
+              <div class="rounded-2xl t-surface-2 border t-border p-4 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="inLotNum" class="text-sm font-bold t-text">ขนาด Lot เริ่มต้น (Lot Size)</label>
+                  <div class="flex items-center gap-1 bg-white border t-border rounded-lg px-2.5 py-1">
+                    <input
+                      id="inLotNum"
+                      type="number"
+                      min="0.01"
+                      max="10"
+                      step="0.01"
+                      value="0.02"
+                      oninput="syncCalcInput('lot')"
+                      class="w-20 bg-transparent font-mono text-sm font-bold t-primary text-right focus:outline-none"
+                    />
+                    <span class="font-mono text-xs t-muted">Lot</span>
+                  </div>
+                </div>
+                <input id="inLotRange" type="range" min="0.01" max="1.00" step="0.01" value="0.02" oninput="syncCalcRange('lot')" class="sys-slider" />
+              </div>
+
+              <!-- 4. Max Grid / Order Layers -->
+              <div class="rounded-2xl t-surface-2 border t-border p-4 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="inLayersNum" class="text-sm font-bold t-text">จำนวนไม้สะสมสูงสุด (Grid Layers)</label>
+                  <div class="flex items-center gap-1 bg-white border t-border rounded-lg px-2.5 py-1">
+                    <input
+                      id="inLayersNum"
+                      type="number"
+                      min="1"
+                      max="15"
+                      step="1"
+                      value="3"
+                      oninput="syncCalcInput('layers')"
+                      class="w-16 bg-transparent font-mono text-sm font-bold t-secondary text-right focus:outline-none"
+                    />
+                    <span class="font-mono text-xs t-muted">ไม้</span>
+                  </div>
+                </div>
+                <input id="inLayersRange" type="range" min="1" max="12" step="1" value="3" oninput="syncCalcRange('layers')" class="sys-slider" />
+              </div>
+            </div>
+
+            <!-- Right Telemetry Readout + Clean SVG Curve Preview -->
+            <div class="lg:col-span-6 rounded-2xl t-surface-2 border t-border p-6 space-y-5">
+              <div class="flex items-center justify-between border-b t-border pb-3">
+                <span class="text-xs font-mono t-muted font-semibold uppercase">SIMULATION TELEMETRY (<span id="calcPairLabel">XAUUSD</span>)</span>
+                <span id="riskStatusBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  ปลอดภัย (SAFE)
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="rounded-xl bg-white border t-border p-3.5">
+                  <p class="text-[11px] t-muted">Estimated Loss ($)</p>
+                  <p id="outEstLoss" class="font-mono text-lg sm:text-xl font-bold t-text mt-1">-$100.00</p>
+                </div>
+                <div class="rounded-xl bg-white border t-border p-3.5">
+                  <p class="text-[11px] t-muted">Drawdown %</p>
+                  <p id="outDdPercent" class="font-mono text-lg sm:text-xl font-bold t-primary mt-1">3.33%</p>
+                </div>
+                <div class="rounded-xl bg-white border t-border p-3.5">
+                  <p class="text-[11px] t-muted">Survival Buffer</p>
+                  <p id="outSurvivalBuffer" class="font-mono text-lg sm:text-xl font-bold t-secondary mt-1">96.67%</p>
+                </div>
+              </div>
+
+              <!-- Dynamic SVG Equity & Drawdown Trajectory Preview -->
+              <div class="rounded-xl bg-white border t-border p-3.5">
+                <div class="flex items-center justify-between text-[11px] font-mono t-muted mb-2">
+                  <span>EQUITY TRAJECTORY PREVIEW</span>
+                  <span id="outTotalLotsText" class="t-text font-semibold">รวม 0.06 Lot (3 ไม้)</span>
+                </div>
+                <svg id="calcCurveSvg" class="w-full h-24" viewBox="0 0 360 88" fill="none" aria-label="กราฟจำลองระดับ Equity">
+                  <line x1="0" y1="22" x2="360" y2="22" stroke="#E5E7EB" stroke-dasharray="4 4" />
+                  <line x1="0" y1="68" x2="360" y2="68" stroke="#FCA5A5" stroke-dasharray="3 3" />
+                  <path id="calcCurveArea" d="M0 24 L90 22 L180 32 L270 28 L360 18 L360 88 L0 88 Z" fill="rgba(29, 78, 216, 0.08)" />
+                  <path id="calcCurvePath" d="M0 24 L90 22 L180 32 L270 28 L360 18" stroke="#1D4ED8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+
+              <!-- Dynamic Assessment Box -->
+              <div id="riskVerdictCard" class="rounded-xl bg-white border-l-4 p-4 space-y-1.5 shadow-xs" style="border-left-color: #059669;">
+                <p id="riskVerdictTitle" class="text-sm sm:text-base font-display font-bold t-text">
+                  โครงสร้าง Lot และระยะทนลากอยู่ในเกณฑ์ปลอดภัย
+                </p>
+                <p id="riskVerdictDesc" class="text-xs sm:text-sm t-muted leading-relaxed">
+                  หากราคา XAUUSD วิ่งสวนทาง 2,500 Points ครบ 3 ไม้สะสม พอร์ตจะเกิด Drawdown 3.33% และเหลือ Survival Buffer 96.67%
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       6. FOOTER: REPOSITORY INDEX & EXPLICIT RISK DISCLAIMER
+       ===================================================================== -->
+  <footer class="bg-white border-t t-border py-14 text-xs t-muted">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
+      <!-- Complete Repository Pages Index -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-6">
+        <div class="space-y-2.5">
+          <p class="font-display font-bold t-text text-sm">ขั้นที่ 1–2: พื้นฐาน &amp; ปรัชญา</p>
+          <ul class="space-y-1.5">
+            <li><a href="why-most-ea-users-fail.html" class="hover:t-primary">ทำไมคนใช้ EA ถึงพอร์ตแตก</a></li>
+            <li><a href="ea-system-philosophy.html" class="hover:t-primary">ปรัชญาระบบ EA</a></li>
+            <li><a href="ea-system-overview.html" class="hover:t-primary">ภาพรวมโครงสร้างระบบ</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-2.5">
+          <p class="font-display font-bold t-text text-sm">ขั้นที่ 3–4: คู่มือ &amp; การเงิน</p>
+          <ul class="space-y-1.5">
+            <li><a href="manual.html" class="hover:t-primary">คู่มือตั้งค่าพารามิเตอร์</a></li>
+            <li><a href="intelligence-hub.html" class="hover:t-primary">คลังความรู้ 500 ข้อ</a></li>
+            <li><a href="money-management.html" class="hover:t-primary">คณิตศาสตร์ Money Management</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-2.5">
+          <p class="font-display font-bold t-text text-sm">ขั้นที่ 5: สถิติพอร์ตจริง</p>
+          <ul class="space-y-1.5">
+            <li><a href="porthub.html" class="hover:t-primary">ศูนย์รวมพอร์ตจริง (Porthub)</a></li>
+            <li><a href="live.html" class="hover:t-primary">สถานะระบบสด (Live)</a></li>
+            <li><a href="systems.html" class="hover:t-primary">โครงสร้าง Systems ทั้งหมด</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-2.5">
+          <p class="font-display font-bold t-text text-sm">ขั้นที่ 6: พาร์ทเนอร์ &amp; คำถาม</p>
+          <ul class="space-y-1.5">
+            <li><a href="partners.html" class="hover:t-secondary">พาร์ทเนอร์ (Partners)</a></li>
+            <li><a href="why-ib-matters.html" class="hover:t-secondary">ทำไมโครงสร้าง IB จึงสำคัญ</a></li>
+            <li><a href="anti-ea-faq.html" class="hover:t-secondary">คำถามสำหรับคนไม่เชื่อ EA</a></li>
+            <li><a href="about.html" class="hover:t-secondary">เกี่ยวกับ Bug Trader Yai</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Explicit Risk Disclaimer -->
+      <div class="rounded-2xl t-surface-2 border t-border p-5 space-y-2">
+        <p class="font-mono font-bold t-text uppercase tracking-wider">
+          RISK DISCLAIMER • คำเตือนความเสี่ยง
+        </p>
+        <p class="leading-relaxed">
+          การลงทุนมีความเสี่ยง ผลลัพธ์ในอดีตไม่ได้รับประกันผลตอบแทนในอนาคต ข้อมูล บทความ และเครื่องมือจำลองการคำนวณบนเว็บไซต์ Bug Trader Yai จัดทำขึ้นเพื่อการศึกษาเชิงวิศวกรรมระบบและการบริหารความเสี่ยงเท่านั้น ไม่ใช่คำแนะนำทางการเงินหรือการชักชวนให้ลงทุน
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-2 border-t t-border">
+        <div class="font-display">
+          <span class="font-bold t-text">BUG TRADER <span class="t-primary">YAI</span></span>
+          <span class="ml-2 t-muted">• Editorial Light System Architecture</span>
+        </div>
+        <span class="font-mono t-muted">bugtraderyai.com</span>
+      </div>
+    </div>
   </footer>
-</main>
 
-<script>
-  function toggleAccordion(element) {
-    const content = element.nextElementSibling;
-    const icon = element.querySelector('.accordion-icon');
-    const isExpanded = content.style.maxHeight !== '0px' && content.style.maxHeight !== '';
-
-    document.querySelectorAll('.accordion-content').forEach(c => {
-      if (c !== content) {
-        c.style.maxHeight = '0px';
-        c.style.padding = '0 28px';
-        const parentIcon = c.previousElementSibling.querySelector('.accordion-icon');
-        if (parentIcon) {
-          parentIcon.innerText = '+';
-          parentIcon.style.transform = 'rotate(0deg)';
-        }
+  <script>
+    // =========================================================================
+    // 1. LIVE 4-THEME LIGHT MODE CYCLER (CRISP WHITE & INK BLACK + MIXED ACCENTS)
+    // =========================================================================
+    const THEMES = {
+      1: {
+        shortName: 'Ivory Ink & Cobalt',
+        fullName: 'Ivory Ink & Cobalt Gold',
+        primary: '#1D4ED8',
+        secondary: '#B45309',
+        canvas: '#FAF9F6',
+        ink: '#14171F'
+      },
+      2: {
+        shortName: 'Paper & Emerald',
+        fullName: 'Pure Paper & Emerald Amber',
+        primary: '#059669',
+        secondary: '#D97706',
+        canvas: '#FFFFFF',
+        ink: '#0F172A'
+      },
+      3: {
+        shortName: 'Alabaster & Coral',
+        fullName: 'Alabaster & Coral Indigo',
+        primary: '#4338CA',
+        secondary: '#E11D48',
+        canvas: '#F7F7F8',
+        ink: '#18181B'
+      },
+      4: {
+        shortName: 'Sand & Teal',
+        fullName: 'Warm Sand & Teal Terracotta',
+        primary: '#0F766E',
+        secondary: '#C2410C',
+        canvas: '#FCFBF7',
+        ink: '#1C1917'
       }
+    };
+
+    let currentThemeId = 1;
+    let toastTimer = null;
+
+    function applyTheme(themeId, showToast = false) {
+      const id = THEMES[themeId] ? Number(themeId) : 1;
+      currentThemeId = id;
+      const t = THEMES[id];
+
+      document.documentElement.setAttribute('data-theme', String(id));
+      try {
+        localStorage.setItem('bty_light_theme', String(id));
+      } catch (e) {}
+
+      // Update Navbar Cycler Button
+      document.getElementById('swatchPrimaryDot').style.backgroundColor = t.primary;
+      document.getElementById('swatchSecondaryDot').style.backgroundColor = t.secondary;
+      document.getElementById('themeCycleLabel').textContent = `ธีม ${id}/4: ${t.shortName}`;
+
+      // Highlight Quick Theme Chips in Hero
+      document.querySelectorAll('.theme-chip').forEach((chip) => {
+        const isCurrent = Number(chip.getAttribute('data-chip')) === id;
+        chip.style.borderColor = isCurrent ? t.ink : 'var(--border-subtle)';
+        chip.style.backgroundColor = isCurrent ? t.ink : '#FFFFFF';
+        chip.style.color = isCurrent ? '#FFFFFF' : 'var(--text-secondary)';
+      });
+
+      if (typeof renderLearningStepTabs === 'function') {
+        renderLearningStepTabs(activeLearningStep);
+      }
+      if (typeof runRiskCalculator === 'function') {
+        runRiskCalculator();
+      }
+
+      if (showToast) {
+        const toast = document.getElementById('themeToast');
+        document.getElementById('toastPrimaryDot').style.backgroundColor = t.primary;
+        document.getElementById('toastSecondaryDot').style.backgroundColor = t.secondary;
+        document.getElementById('toastThemeTitle').textContent = `ธีม ${id}/4: ${t.fullName}`;
+        document.getElementById('toastThemeHex').textContent = `Canvas ${t.canvas} • Ink ${t.ink} • Accent ${t.primary}`;
+
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('is-visible');
+        }, 2600);
+      }
+    }
+
+    function cycleNextTheme() {
+      const nextId = currentThemeId >= 4 ? 1 : currentThemeId + 1;
+      applyTheme(nextId, true);
+    }
+
+    // =========================================================================
+    // 2. CLEAN LIGHT-MODE INLINE SVG FALLBACK FOR ./media/*.webp ASSETS
+    // =========================================================================
+    function applyLightAssetFallback(imgEl, label, bgTint, strokeHex) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+        <rect width="480" height="300" fill="${bgTint}"/>
+        <rect x="18" y="18" width="444" height="264" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+        <path d="M56 210 L148 160 L218 182 L318 112 L420 90" fill="none" stroke="${strokeHex}" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="318" cy="112" r="5.5" fill="#14171F"/>
+        <circle cx="420" cy="90" r="5.5" fill="${strokeHex}"/>
+        <text x="240" y="64" fill="#14171F" font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle">${label}</text>
+        <text x="240" y="252" fill="#64748B" font-family="monospace" font-size="11" text-anchor="middle">EA ARCHITECTURE MODULE</text>
+      </svg>`;
+      imgEl.onerror = null;
+      imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // =========================================================================
+    // 3. FLOATING PILL HEADER SCROLL & MOBILE DRAWER
+    // =========================================================================
+    const morphHeader = document.getElementById('morphHeader');
+    window.addEventListener('scroll', () => {
+      morphHeader.classList.toggle('is-scrolled', window.scrollY > 36);
+    }, { passive: true });
+
+    const mobileNavBtn = document.getElementById('mobileNavBtn');
+    const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+    mobileNavBtn.addEventListener('click', () => {
+      const isHidden = mobileNavDrawer.classList.toggle('hidden');
+      mobileNavBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileNavDrawer.classList.add('hidden');
+        mobileNavBtn.setAttribute('aria-expanded', 'false');
+      });
     });
 
-    if (!isExpanded) {
-      content.style.maxHeight = content.scrollHeight + 30 + 'px';
-      content.style.padding = '12px 28px 24px';
-      icon.innerText = '−';
-      icon.style.transform = 'rotate(180deg)';
-    } else {
-      content.style.maxHeight = '0px';
-      content.style.padding = '0 28px';
-      icon.innerText = '+';
-      icon.style.transform = 'rotate(0deg)';
+    // =========================================================================
+    // 4. 6-STEP GUIDED LEARNING PATH (INTERACTIVE SHOWCASE DECK)
+    // =========================================================================
+    let activeLearningStep = 0;
+
+    const learningStepsData = [
+      {
+        badge: 'STEP 01 / 06 • FOUNDATION',
+        title: 'ทำไมคนส่วนใหญ่ถึงพังเมื่อใช้ EA',
+        who: 'เหมาะกับใคร: มือใหม่ที่กำลังเริ่มศึกษา หรือผู้ที่เคยรันระบบอัตโนมัติแล้วพอร์ตเสียหายมาก่อน',
+        what: 'อ่านแล้วได้อะไร: เข้าใจสาเหตุเชิงโครงสร้างที่ทำให้พอร์ตแตก และวิธีเปลี่ยนมุมมองจากการไล่ล่ากำไรมาเป็นการรักษาเงินต้น',
+        bullets: [
+          'แยกให้ออกระหว่างกราฟ Backtest ที่ปรับแต่งสวย กับสภาพตลาดจริงที่มี Spread และ Slippage',
+          'เข้าใจว่าทำไมการตั้ง Lot ใหญ่เกินระยะลากจึงทำให้พอร์ตแตกแม้ระบบจะมี Win Rate สูง',
+          'วางเกณฑ์ประเมินความเสี่ยงก่อนนำเงินจริงเข้าสู่ตลาด'
+        ],
+        visualSrc: './media/pendingstopout.webp',
+        visualLabel: 'PENDING STOP OUT & RISK CAP',
+        bgTint: '#FEF3C7',
+        strokeHex: '#B45309',
+        primaryLink: 'why-most-ea-users-fail.html',
+        primaryText: 'อ่านบทที่ 01: ทำไมคนใช้ EA ถึงพอร์ตแตก →',
+        secondaryLink: 'anti-ea-faq.html',
+        secondaryText: 'อ่านคำถาม Anti-EA FAQ'
+      },
+      {
+        badge: 'STEP 02 / 06 • SYSTEM ARCHITECTURE',
+        title: 'ปรัชญาและภาพรวมสถาปัตยกรรมระบบ',
+        who: 'เหมาะกับใคร: ผู้ที่ต้องการเห็นภาพรวมโครงสร้างการทำงานของระบบก่อนเจาะลึกพารามิเตอร์',
+        what: 'อ่านแล้วได้อะไร: เข้าใจแนวคิดการออกแบบระบบที่ไม่พึ่งการคาดเดาทิศทางตลาด แต่ใช้โครงสร้างการบริหารคำสั่งและตัวกรองทำงานร่วมกัน',
+        bullets: [
+          'ทำความเข้าใจสถาปัตยกรรมแยกชั้น: ชั้นสัญญาณเข้า (Entry), ตัวกรองสภาวะตลาด (Filter) และชั้นคุมพอร์ต',
+          'รู้เหตุผลที่ระบบออกแบบให้รองรับการแกว่งตัวของราคาแทนการหวังชนะทุกไม้',
+          'เห็นความเชื่อมโยงของทุกโมดูลในภาพรวมทั้งหมด'
+        ],
+        visualSrc: './media/overview.webp',
+        visualLabel: 'EA SYSTEM OVERVIEW ARCHITECTURE',
+        bgTint: '#DBEAFE',
+        strokeHex: '#1D4ED8',
+        primaryLink: 'ea-system-philosophy.html',
+        primaryText: 'อ่านปรัชญาระบบ EA →',
+        secondaryLink: 'ea-system-overview.html',
+        secondaryText: 'ดูภาพรวมโครงสร้าง (Overview)'
+      },
+      {
+        badge: 'STEP 03 / 06 • TECHNICAL MANUAL & 500 Q&A',
+        title: 'คู่มือตั้งค่าพารามิเตอร์และตรรกะ 500 ข้อ',
+        who: 'เหมาะกับใคร: ผู้ที่พร้อมศึกษาความหมายของฟังก์ชันทุกตัวและข้อสงสัยเชิงลึกจากกรณีจริง',
+        what: 'อ่านแล้วได้อะไร: เข้าใจหน้าที่ของแต่ละโมดูลอย่างละเอียด ตั้งแต่ Grid, Zone Recovery, Spread Filter ไปจนถึงคำตอบกว่า 500 ข้อ',
+        bullets: [
+          'แยกแยะโหมดการทำงาน: Trade Now vs Trade Pending และ Mode Plus Lot vs Multi Lot',
+          'ค้นหาคำตอบเรื่องการรับมือข่าวแรง ช่วงตลาดปิด และข้อจำกัดของแต่ละกลยุทธ์',
+          'ตั้งค่าพารามิเตอร์ได้อย่างมีเหตุผลรองรับทุกตัวเลข'
+        ],
+        visualSrc: './media/zonerecovery.webp',
+        visualLabel: 'MANUAL & 500+ INTELLIGENCE HUB',
+        bgTint: '#EDE9FE',
+        strokeHex: '#6D28D9',
+        primaryLink: 'manual.html',
+        primaryText: 'เปิดคู่มือตั้งค่า Manual ฉบับเต็ม →',
+        secondaryLink: 'intelligence-hub.html',
+        secondaryText: 'เข้าสู่คลัง 500 คำถาม'
+      },
+      {
+        badge: 'STEP 04 / 06 • MONEY MANAGEMENT MATH',
+        title: 'คณิตศาสตร์ Money Management & Drawdown',
+        who: 'เหมาะกับใคร: ผู้ที่ต้องการกำหนดขนาดเงินทุนและ Start Lot ให้สัมพันธ์กับระยะทนลากจริง',
+        what: 'อ่านแล้วได้อะไร: คำนวณความสัมพันธ์ระหว่าง Capital, Distance (Points) และ Max Drawdown ได้ด้วยตัวเองโดยไม่ต้องเดา',
+        bullets: [
+          'เข้าใจความแตกต่างระหว่าง Balance และ Equity รวมถึงผลกระทบของการสะสมไม้',
+          'คำนวณขนาด Start Lot ที่ปลอดภัยตามระยะสวิงสูงสุดของคู่เงินและทองคำ',
+          'รู้จักการตั้งเป้าหมายกำไรรายวันและจุดหยุดขาดทุนรวมอย่างมีวินัย'
+        ],
+        visualSrc: './media/startlot.webp',
+        visualLabel: 'START LOT & DRAWDOWN MATH',
+        bgTint: '#D1FAE5',
+        strokeHex: '#059669',
+        primaryLink: 'money-management.html',
+        primaryText: 'อ่านคู่มือ Money Management →',
+        secondaryLink: '#risk-calculator',
+        secondaryText: 'ทดลองคำนวณในหน้านี้ ↓'
+      },
+      {
+        badge: 'STEP 05 / 06 • LIVE PORTFOLIO PROOF',
+        title: 'พิสูจน์สถิติพอร์ตจริง (Porthub & Live)',
+        who: 'เหมาะกับใคร: ผู้ที่ต้องการตรวจสอบข้อมูลผลลัพธ์จริงและพฤติกรรม Drawdown ในสภาวะตลาดจริง',
+        what: 'อ่านแล้วได้อะไร: วิธีอ่านค่าสถิติพอร์ตจริงใน Porthub สถานะการทำงานสดใน Live และโครงสร้าง Systems ทั้งหมด',
+        bullets: [
+          'ตรวจสอบข้อมูลพอร์ตจริงใน Porthub และสถานะการทำงานสดในหน้า Live',
+          'วิเคราะห์พฤติกรรม Equity และช่วงเวลาที่พอร์ตเกิดการพักตัว',
+          'เปรียบเทียบโครงสร้างการทำงานของแต่ละระบบในหน้า Systems'
+        ],
+        visualSrc: './media/dashboardeaauto.webp',
+        visualLabel: 'PORTHUB & LIVE TELEMETRY',
+        bgTint: '#CCFBF1',
+        strokeHex: '#0F766E',
+        primaryLink: 'porthub.html',
+        primaryText: 'ตรวจสอบพอร์ตจริง Porthub →',
+        secondaryLink: 'live.html',
+        secondaryText: 'ดูสถานะระบบสด (Live)'
+      },
+      {
+        badge: 'STEP 06 / 06 • PARTNERS & IB GOVERNANCE',
+        title: 'กติกาพาร์ทเนอร์และข้อควรระวัง (IB & Governance)',
+        who: 'เหมาะกับใคร: ผู้ที่ต้องการเข้าใจเกณฑ์การเลือกโบรกเกอร์ โครงสร้าง IB และจุดยืนของแพลตฟอร์ม',
+        what: 'อ่านแล้วได้อะไร: เหตุผลที่ต้นทุน Spread, Swap และความเสถียรของเซิร์ฟเวอร์ส่งผลต่อผลลัพธ์ระยะยาวของ EA',
+        bullets: [
+          'เข้าใจความสำคัญของคุณภาพโบรกเกอร์และโครงสร้าง IB ผ่าน Why IB Matters',
+          'ตรวจสอบเงื่อนไขและกติกาความร่วมมือในหน้า Partners',
+          'อ่านจุดยืนและแนวทางการพัฒนาความรู้ของ Bug Trader Yai ในหน้า About'
+        ],
+        visualSrc: './media/spreadfilter.webp',
+        visualLabel: 'BROKER & IB INFRASTRUCTURE',
+        bgTint: '#FCE7F3',
+        strokeHex: '#BE185D',
+        primaryLink: 'partners.html',
+        primaryText: 'ดูข้อมูล Partners & กติกา →',
+        secondaryLink: 'why-ib-matters.html',
+        secondaryText: 'อ่านทำไม IB จึงสำคัญ'
+      }
+    ];
+
+    function renderLearningStepTabs(selectedIdx) {
+      const t = THEMES[currentThemeId] || THEMES[1];
+      document.querySelectorAll('.step-tab-btn').forEach((btn, idx) => {
+        const active = idx === selectedIdx;
+        btn.setAttribute('aria-selected', String(active));
+        if (active) {
+          btn.style.backgroundColor = t.ink;
+          btn.style.color = '#FFFFFF';
+          btn.style.border = `1px solid ${t.ink}`;
+          btn.style.boxShadow = '0 8px 18px -6px rgba(15, 23, 42, 0.28)';
+        } else {
+          btn.style.backgroundColor = '#FFFFFF';
+          btn.style.color = 'var(--text-secondary)';
+          btn.style.border = '1px solid var(--border-subtle)';
+          btn.style.boxShadow = 'none';
+        }
+      });
     }
-  }
-</script>
+
+    function selectLearningStep(idx) {
+      activeLearningStep = idx;
+      const step = learningStepsData[idx];
+      if (!step) return;
+
+      renderLearningStepTabs(idx);
+
+      const stage = document.getElementById('learningStepStage');
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <span class="inline-block px-3 py-1 rounded-full t-badge-secondary text-xs font-mono font-semibold">
+              ${step.badge}
+            </span>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold t-text">
+              ${step.title}
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="rounded-2xl t-surface-2 border t-border p-4">
+                <p class="text-xs font-mono t-primary font-bold mb-1">AUDIENCE</p>
+                <p class="text-xs sm:text-sm t-text leading-relaxed">${step.who}</p>
+              </div>
+              <div class="rounded-2xl t-surface-2 border t-border p-4">
+                <p class="text-xs font-mono t-secondary font-bold mb-1">OUTCOME</p>
+                <p class="text-xs sm:text-sm t-text leading-relaxed">${step.what}</p>
+              </div>
+            </div>
+
+            <ul class="space-y-2.5 text-sm sm:text-base">
+              ${step.bullets
+                .map(
+                  (b) => `
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full t-badge-primary flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                  <span class="t-text">${b}</span>
+                </li>`
+                )
+                .join('')}
+            </ul>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="${step.primaryLink}" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full t-ink-btn text-sm font-display font-bold shadow-sm">
+                ${step.primaryText}
+              </a>
+              <a href="${step.secondaryLink}" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white border t-border text-sm font-semibold t-text hover:t-primary">
+                ${step.secondaryText}
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl t-surface-2 border t-border p-3">
+              <div class="aspect-[16/10] rounded-xl overflow-hidden bg-white border t-border mb-3">
+                <img src="${step.visualSrc}" alt="${step.visualLabel}" class="w-full h-full object-cover" loading="lazy" onerror="applyLightAssetFallback(this, '${step.visualLabel}', '${step.bgTint}', '${step.strokeHex}')" />
+              </div>
+              <div class="flex items-center justify-between text-xs font-mono px-1">
+                <span class="t-muted font-semibold">${step.visualLabel}</span>
+                <span class="t-primary font-bold">STEP 0${idx + 1}/06</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. DRAGGABLE PASTEL STICKY NOTES (POINTER EVENTS FOR MOUSE & TOUCH)
+    // =========================================================================
+    const initialNotePositions = [];
+    let topNoteZ = 12;
+
+    function initDraggableNotes() {
+      const board = document.getElementById('painBoard');
+      const notes = board.querySelectorAll('.sticky-note');
+
+      notes.forEach((note, index) => {
+        initialNotePositions[index] = {
+          left: note.style.left,
+          top: note.style.top
+        };
+
+        let dragging = false;
+        let startX = 0;
+        let startY = 0;
+        let origLeft = 0;
+        let origTop = 0;
+
+        note.addEventListener('pointerdown', (e) => {
+          dragging = true;
+          topNoteZ += 1;
+          note.style.zIndex = topNoteZ;
+          note.classList.add('is-dragging');
+          note.setPointerCapture(e.pointerId);
+
+          const boardRect = board.getBoundingClientRect();
+          const noteRect = note.getBoundingClientRect();
+          origLeft = noteRect.left - boardRect.left;
+          origTop = noteRect.top - boardRect.top;
+          startX = e.clientX;
+          startY = e.clientY;
+        });
+
+        note.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const boardRect = board.getBoundingClientRect();
+          const maxLeft = boardRect.width - note.offsetWidth;
+          const maxTop = boardRect.height - note.offsetHeight;
+
+          const nextLeft = Math.max(0, Math.min(maxLeft, origLeft + (e.clientX - startX)));
+          const nextTop = Math.max(0, Math.min(maxTop, origTop + (e.clientY - startY)));
+
+          note.style.left = nextLeft + 'px';
+          note.style.top = nextTop + 'px';
+        });
+
+        const stopDrag = (e) => {
+          if (!dragging) return;
+          dragging = false;
+          note.classList.remove('is-dragging');
+          if (note.hasPointerCapture(e.pointerId)) {
+            note.releasePointerCapture(e.pointerId);
+          }
+        };
+
+        note.addEventListener('pointerup', stopDrag);
+        note.addEventListener('pointercancel', stopDrag);
+      });
+    }
+
+    function resetStickyNotes() {
+      const notes = document.querySelectorAll('#painBoard .sticky-note');
+      notes.forEach((note, index) => {
+        const pos = initialNotePositions[index];
+        if (!pos) return;
+        note.style.left = pos.left;
+        note.style.top = pos.top;
+        note.style.zIndex = index + 2;
+      });
+    }
+
+    // =========================================================================
+    // 6. REAL-TIME RISK & DRAWDOWN CALCULATOR + SVG TRAJECTORY CURVE
+    // =========================================================================
+    let calcPair = 'XAUUSD';
+
+    function setCalcPair(pair) {
+      calcPair = pair;
+      document.getElementById('calcPairLabel').textContent = pair;
+      const xauBtn = document.getElementById('pairXauBtn');
+      const eurBtn = document.getElementById('pairEurBtn');
+
+      if (pair === 'XAUUSD') {
+        xauBtn.className = 'px-4 py-1.5 rounded-full font-bold t-ink-btn';
+        eurBtn.className = 'px-4 py-1.5 rounded-full font-bold t-muted';
+      } else {
+        eurBtn.className = 'px-4 py-1.5 rounded-full font-bold t-ink-btn';
+        xauBtn.className = 'px-4 py-1.5 rounded-full font-bold t-muted';
+      }
+      runRiskCalculator();
+    }
+
+    function syncCalcRange(field) {
+      if (field === 'capital') {
+        document.getElementById('inCapitalNum').value = document.getElementById('inCapitalRange').value;
+      } else if (field === 'points') {
+        document.getElementById('inPointsNum').value = document.getElementById('inPointsRange').value;
+      } else if (field === 'lot') {
+        document.getElementById('inLotNum').value = parseFloat(document.getElementById('inLotRange').value).toFixed(2);
+      } else if (field === 'layers') {
+        document.getElementById('inLayersNum').value = document.getElementById('inLayersRange').value;
+      }
+      runRiskCalculator();
+    }
+
+    function syncCalcInput(field) {
+      if (field === 'capital') {
+        const v = Math.max(100, parseFloat(document.getElementById('inCapitalNum').value) || 100);
+        document.getElementById('inCapitalRange').value = Math.min(50000, v);
+      } else if (field === 'points') {
+        const v = Math.max(100, parseFloat(document.getElementById('inPointsNum').value) || 100);
+        document.getElementById('inPointsRange').value = Math.min(15000, v);
+      } else if (field === 'lot') {
+        const v = Math.max(0.01, parseFloat(document.getElementById('inLotNum').value) || 0.01);
+        document.getElementById('inLotRange').value = Math.min(1.0, v);
+      } else if (field === 'layers') {
+        const v = Math.max(1, parseInt(document.getElementById('inLayersNum').value, 10) || 1);
+        document.getElementById('inLayersRange').value = Math.min(12, v);
+      }
+      runRiskCalculator();
+    }
+
+    function runRiskCalculator() {
+      const t = THEMES[currentThemeId] || THEMES[1];
+      const capital = Math.max(1, parseFloat(document.getElementById('inCapitalNum').value) || 3000);
+      const totalPoints = Math.max(100, parseFloat(document.getElementById('inPointsNum').value) || 2500);
+      const startLot = Math.max(0.01, parseFloat(document.getElementById('inLotNum').value) || 0.02);
+      const layers = Math.max(1, parseInt(document.getElementById('inLayersNum').value, 10) || 3);
+
+      let estLoss = 0;
+      let totalLot = 0;
+      for (let i = 0; i < layers; i++) {
+        const layerDistance = totalPoints * ((layers - i) / layers);
+        estLoss += layerDistance * startLot * 1.0;
+        totalLot += startLot;
+      }
+
+      const ddPercent = (estLoss / capital) * 100;
+      const survivalBuffer = Math.max(0, 100 - ddPercent);
+
+      document.getElementById('outEstLoss').textContent =
+        '-$' + estLoss.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('outDdPercent').textContent = ddPercent.toFixed(2) + '%';
+      document.getElementById('outSurvivalBuffer').textContent = survivalBuffer.toFixed(2) + '%';
+      document.getElementById('outTotalLotsText').textContent = `รวม ${totalLot.toFixed(2)} Lot (${layers} ไม้)`;
+
+      // Update SVG Equity Trajectory Curve based on simulated Drawdown depth
+      const dipY = Math.min(82, 22 + ddPercent * 1.15);
+      const midDipY = Math.min(80, 22 + ddPercent * 0.65);
+      const endY = ddPercent > 35 ? dipY : 16;
+      const curveD = `M0 24 L90 ${midDipY.toFixed(1)} L180 ${dipY.toFixed(1)} L270 ${(dipY * 0.72).toFixed(1)} L360 ${endY.toFixed(1)}`;
+      const areaD = `${curveD} L360 88 L0 88 Z`;
+
+      const curvePath = document.getElementById('calcCurvePath');
+      const curveArea = document.getElementById('calcCurveArea');
+      const badge = document.getElementById('riskStatusBadge');
+      const verdictCard = document.getElementById('riskVerdictCard');
+      const verdictTitle = document.getElementById('riskVerdictTitle');
+      const verdictDesc = document.getElementById('riskVerdictDesc');
+      const ddPctEl = document.getElementById('outDdPercent');
+
+      curvePath.setAttribute('d', curveD);
+      curveArea.setAttribute('d', areaD);
+
+      if (ddPercent <= 15) {
+        curvePath.setAttribute('stroke', t.primary);
+        curveArea.setAttribute('fill', `rgba(${hexToRgb(t.primary)}, 0.1)`);
+        ddPctEl.style.color = t.primary;
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+        badge.textContent = 'ปลอดภัย (SAFE)';
+        verdictCard.style.borderLeftColor = '#059669';
+        verdictTitle.textContent = 'โครงสร้าง Lot และระยะทนลากอยู่ในเกณฑ์ปลอดภัย';
+        verdictDesc.textContent = `หากราคา ${calcPair} วิ่งสวนทาง ${totalPoints.toLocaleString()} Points ครบ ${layers} ไม้สะสม พอร์ตจะเกิด Drawdown ${ddPercent.toFixed(2)}% และเหลือ Survival Buffer ${survivalBuffer.toFixed(2)}%`;
+      } else if (ddPercent <= 30) {
+        curvePath.setAttribute('stroke', t.secondary);
+        curveArea.setAttribute('fill', `rgba(${hexToRgb(t.secondary)}, 0.12)`);
+        ddPctEl.style.color = t.secondary;
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200';
+        badge.textContent = 'เฝ้าระวัง (MODERATE)';
+        verdictCard.style.borderLeftColor = '#D97706';
+        verdictTitle.textContent = 'เริ่มมีแรงเหวี่ยงสูง ควรตรวจเพดาน Stop Out';
+        verdictDesc.textContent = `ระยะ ${totalPoints.toLocaleString()} Points ด้วยจำนวน ${layers} ไม้ สร้าง Drawdown ${ddPercent.toFixed(2)}% ของพอร์ต แนะนำให้มีตัวกรองข่าวและจำกัดจำนวนไม้สูงสุด`;
+      } else {
+        curvePath.setAttribute('stroke', '#E11D48');
+        curveArea.setAttribute('fill', 'rgba(225, 29, 72, 0.12)');
+        ddPctEl.style.color = '#E11D48';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200';
+        badge.textContent = 'เสี่ยงสูง (OVER-RISK)';
+        verdictCard.style.borderLeftColor = '#E11D48';
+        verdictTitle.textContent = 'คำเตือน: สัดส่วนความเสี่ยงเกินเกณฑ์มาตรฐาน';
+        verdictDesc.textContent = `หากราคาสวิง ${totalPoints.toLocaleString()} Points พอร์ตจะติดลบถึง ${ddPercent.toFixed(2)}% ควรลดขนาด Start Lot หรือลดจำนวนไม้สะสมลงก่อนใช้งานจริง`;
+      }
+    }
+
+    function hexToRgb(hex) {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean, 16);
+      return `${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}`;
+    }
+
+    // =========================================================================
+    // 7. INITIALIZATION ON PAGE LOAD
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      let savedTheme = 1;
+      try {
+        const stored = parseInt(localStorage.getItem('bty_light_theme'), 10);
+        if (THEMES[stored]) savedTheme = stored;
+      } catch (e) {}
+
+      applyTheme(savedTheme, false);
+      selectLearningStep(0);
+      initDraggableNotes();
+      runRiskCalculator();
+    });
+  </script>
 </body>
 </html>

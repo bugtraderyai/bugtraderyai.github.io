@@ -499,3 +499,74 @@ footer.end {
 @media print {
   #themeBtn { display: none; }
 }
+
+
+/* === BTY SELECTIVE WORD FLOW (2.2s | Orange + Gold + Cyan) === */
+:root {
+  --bty-word-flow-grad: linear-gradient(
+    90deg,
+    #1a1a1a 0%,
+    #d94a0d 25%,
+    #d4af37 50%,
+    #0891b2 75%,
+    #1a1a1a 100%
+  );
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bty-word-flow-grad: linear-gradient(
+      90deg,
+      #faf7f2 0%,
+      #fc6a27 25%,
+      #d4af37 50%,
+      #00e5ff 75%,
+      #faf7f2 100%
+    );
+  }
+}
+
+:root[data-theme="dark"] {
+  --bty-word-flow-grad: linear-gradient(
+    90deg,
+    #faf7f2 0%,
+    #fc6a27 25%,
+    #d4af37 50%,
+    #00e5ff 75%,
+    #faf7f2 100%
+  );
+}
+
+:root[data-theme="light"] {
+  --bty-word-flow-grad: linear-gradient(
+    90deg,
+    #1a1a1a 0%,
+    #d94a0d 25%,
+    #d4af37 50%,
+    #0891b2 75%,
+    #1a1a1a 100%
+  );
+}
+
+@keyframes btyWordFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.bty-flow {
+  display: inline-block;
+  padding-block: 0.08em;
+  background: var(--bty-word-flow-grad);
+  background-size: 200% auto;
+  color: transparent !important;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: btyWordFlow 2.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bty-flow {
+    animation: none !important;
+  }
+}

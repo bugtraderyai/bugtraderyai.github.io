@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bugtraderyai.github.io/sitemap.xml
+Sitemap: https://bugtraderyai.com/sitemap.xml
